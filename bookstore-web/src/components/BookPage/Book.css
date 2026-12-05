@@ -1,0 +1,15 @@
+.book-path{
+    width: 100%;
+    
+    padding-left: var(--container-offset);
+    padding-right: var(--container-offset);
+    padding-top: 26px;
+    padding-bottom: 26px;
+    box-sizing: border-box;
+
+    font-size: 14px;
+    font-weight: var(--font-weight-medium);
+    line-height: 20px;
+
+    color: var(--color-muted);
+}

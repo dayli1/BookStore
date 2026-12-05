@@ -1,0 +1,147 @@
+.list-cards{
+  padding-left: var(--container-offset);
+  padding-right: var(--container-offset);
+  margin-bottom: 32px;
+  box-sizing: border-box;
+
+  width: 100%;
+  height: 1040px;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+
+.list-cards__book{
+  width: 224px;
+  height: 530px;
+
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.book-content{
+  width: 100%;
+  display: flex;
+
+  flex-direction: column;
+  margin-top: auto;
+
+  gap: 14px;
+
+  margin-bottom: 16px;
+}
+
+.book-cover-temp,
+.book-cover{
+  width: 192px;
+  height: 288px;
+
+  border-radius: 4px;
+
+  object-fit: cover;
+
+  background-color: #9A948C;
+  
+  margin: 0 auto;
+  display: block;
+
+  flex-shrink: 0;
+}
+
+.book-cover-temp{
+  background-color: var(--color-successTint);
+  display: flex;
+  flex-direction: column;
+  
+  justify-content: center;
+  padding: 18px;
+}
+
+.book-cover-temp-footer,
+.book-cover-temp-title{
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: var(--font-weight-semiBold);
+  color: var(--color-accent);
+  padding-top: 62px;
+}
+.book-cover-temp-footer{
+  font-size: 12px;
+  line-height: 18px;
+  text-transform: uppercase;
+  margin-top: auto;
+}
+
+.book-title,
+.book-price{
+  width: 100%;
+
+  font-size: 18px;
+  font-weight: var(--font-weight-semiBold);
+  line-height: 26px;
+}
+
+.book-title {
+  width: 100%;
+
+  font-size: 18px;
+  font-weight: var(--font-weight-semiBold);
+  line-height: 26px;
+  
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  flex-shrink: 0;
+}
+
+.book-author{
+  width: 100%;
+
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 20px;
+
+  color: var(--color-muted);
+}
+
+.list-cards-loading{
+  width: 100%;
+  height: 200px;
+
+  box-sizing: border-box;
+  padding-left: var(--container-offset);
+  padding-right: var(--container-offset);
+
+  align-items: center;
+  justify-content: center;
+
+  display: flex;
+  flex-direction: column;
+
+  font-size: 22px;
+  line-height: 20px;
+}
+.list-cards-loading p:last-child{
+  margin-top: -15px;
+
+  color: var(--color-muted);
+
+  font-size: 14px;
+  line-height: 20px;
+}

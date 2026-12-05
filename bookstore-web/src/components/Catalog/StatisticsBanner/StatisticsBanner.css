@@ -1,0 +1,18 @@
+.statistics-banner__right-block{
+  display: flex;
+  gap: 24px;
+}
+.statistics-banner__right-block-elem{
+  width: 123px;
+}
+.statistics-banner__right-block-elem p:first-child{
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: var(--font-weight-semiBold);
+  line-height: 32px;
+}
+.statistics-banner__right-block-elem p:last-child{
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 18px;
+}

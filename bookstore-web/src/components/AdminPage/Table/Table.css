@@ -1,0 +1,100 @@
+.table-wrapper{
+    width: 100%;
+
+    align-items: center;
+    justify-content: center;
+
+    display: flex;
+
+    padding-left: var(--container-offset);
+    padding-right: var(--container-offset);
+    box-sizing: border-box;
+}
+
+.table{
+    width: 1200px;
+    /* height: 304px; */
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    border-collapse: collapse;
+}
+
+.table__header{
+    height: 48px;
+
+    background-color: var(--color-bg);
+
+    color: var(--color-muted);
+    font-weight: var(--font-weight-medium);
+    font-size: 14px;
+    line-height: 20px;
+
+    border-bottom: 1px solid var(--color-border);
+
+    text-align: left;
+}
+
+.table__body td,
+.table__header th{
+    padding-left: 24px;
+    padding-top: 8px;
+    padding-bottom: 13px;
+}
+
+.table__body-author,
+.table__body-price,
+.table__body-title{
+    font-weight: var(--font-weight-medium);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.table__body-isbn{
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--color-muted);
+}
+
+.table__body-available-soon,
+.table__body-available{
+    width: 160px;
+    height: 28px;
+
+    display: flex;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--color-successTint);
+
+    color: var(--color-success);
+    font-size: 12px;
+    line-height: 18px;
+}
+.table__body-available-soon{
+    background-color: var(--color-tint);
+    color: var(--color-accent);
+}
+
+.table__body-tr{
+    height: 44px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.table__body-edit{
+    color: var(--color-accent);
+
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: var(--font-weight-medium);
+
+    cursor: pointer;
+}
+.table__body-edit:hover{
+    text-decoration: underline;
+}

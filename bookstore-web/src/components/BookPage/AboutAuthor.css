@@ -1,0 +1,31 @@
+.about-author{
+    width: 100%;
+    height: 244px;
+
+    display: flex;
+    flex-direction: row;
+
+    padding-left: var(--container-offset);
+    padding-right: var(--container-offset);
+    padding-top: 32px;
+    box-sizing: border-box;
+
+    background-color: var(--color-bg);
+}
+
+.about-author__title{
+    font-family: var(--font-heading);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: var(--font-weight-semiBold);
+
+    padding-right: 408px;
+}
+
+.about-author__content{
+    width: 792px;
+
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-muted);
+}

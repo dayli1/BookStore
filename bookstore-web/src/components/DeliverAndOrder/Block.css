@@ -1,0 +1,33 @@
+.block{
+    width: 33%;
+    height: 288px;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 32px;
+}
+
+.block__title{
+    font-size: 20px;
+    line-height: 28px;
+
+    font-family: var(--font-heading);
+
+    color: var(--color-accent);
+
+    font-weight: var(--font-weight-semiBold);
+}
+
+.block__content{
+    font-size: 16px;
+    line-height: 24px;
+
+    color: var(--color-muted)
+}

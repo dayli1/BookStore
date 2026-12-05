@@ -1,0 +1,49 @@
+.about-us{
+    width: 100%;
+
+    padding-right: var(--container-offset);
+    padding-left: var(--container-offset);
+    padding-top: 64px;
+    padding-bottom: 80px;
+    box-sizing: border-box;
+
+    background-color: var(--color-bg);
+}
+
+.about-us__title{
+    font-size: 48px;
+    line-height: 60px;
+
+    font-family: var(--font-heading);
+    font-weight: bold;
+
+    padding-bottom: 40px;
+}
+
+.about-us__details{
+    display: flex;
+    gap: 24px;
+
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--color-muted);
+}
+
+
+
+.about-us__image{
+    width: 100%;
+    max-width: 1200px;
+    height: 418px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+
+    margin-top: 84px;
+}
+
+.about-us__img-container{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+

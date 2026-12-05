@@ -1,0 +1,19 @@
+# frontend
+bookstore-web/node_modules/
+bookstore-web/dist/
+
+# backend
+backend/bookstore/target/
+backend/bookstore/.idea/
+*.class
+
+# env / secrets
+.env
+*.env
+**/application-local.properties
+**/application-secret.properties
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
