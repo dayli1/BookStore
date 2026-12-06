@@ -11,13 +11,15 @@ function Filters({hasHeader, inputTitle, onGenreChange, onSortChange, onInputCha
     const[inputData, setInputData] = useState('')
 
     const handleSelectedGenre = (genreObj) =>{
-        setSelectedGenre(genreObj.id.toString())
-        onGenreChange(genreObj.id)
+        const id = genreObj?.id ?? -1
+        setSelectedGenre(id.toString())
+        onGenreChange(id)
     }
 
     const handleSelectedSort = (sortObj) =>{
-        setSelectedSort(sortObj.id.toString())
-        onSortChange(sortObj.id)
+        const id = sortObj?.id ?? -1
+        setSelectedSort(id.toString())
+        onSortChange(id)
     }
 
     const handleInput = (input) => {
@@ -30,8 +32,8 @@ function Filters({hasHeader, inputTitle, onGenreChange, onSortChange, onInputCha
         setSelectedSort("-1")
         setInputData('')
 
-        onSortChange("-1")
-        onGenreChange("-1")
+        onSortChange(-1)
+        onGenreChange(-1)
         onInputChange('')
     }
 

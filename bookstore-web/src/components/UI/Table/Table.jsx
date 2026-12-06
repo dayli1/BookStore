@@ -8,7 +8,7 @@ import TableStrokeUser from "../Table/TableStrokeUser"
 
 import "./Table.css"
 
-function Table({selectedGenre = "0", selectedSort = "0", inputData = "", location}){
+function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", location}){
     const[currentPage, setCurrentPage] = useState(1)
     const[items, setItems] = useState([])
     const[isLoading, setIsLoading] = useState(true)
@@ -19,6 +19,7 @@ function Table({selectedGenre = "0", selectedSort = "0", inputData = "", locatio
 
     useEffect(()=>{
         if(location !== "order") return;
+
         api.get('/order/all')
             .then(resp => {
                 setItems(resp.data)
@@ -32,15 +33,7 @@ function Table({selectedGenre = "0", selectedSort = "0", inputData = "", locatio
 
     useEffect(()=>{
         if(location === "admin"){
-            api.get('/books/all')
-                .then(response => {
-                    setItems(response.data)
-                    setIsLoading(false)
-                })
-                .catch(error => {
-                    console.error(error)
-                    setHasError(true)
-                })
+            return;
         }
         else if(location === "order"){
             api.get('/order/all')
@@ -56,13 +49,10 @@ function Table({selectedGenre = "0", selectedSort = "0", inputData = "", locatio
         else{
             api.get('/auth/me')
                 .then(response => {
-                    let user = null
-                    console.log(response.data)
-                    user = response.data
+                    const user = response.data
 
                     api.get(`/order/all/${user.id}`)
                         .then(response => {
-                            console.log(response.data)
                             setItems(response.data)
                             setIsLoading(false)
                         })
@@ -71,64 +61,58 @@ function Table({selectedGenre = "0", selectedSort = "0", inputData = "", locatio
                             console.error(error)
                         })
                 })
-                .catch(error => {console.error(error); return;})
+                .catch(error => console.error(error))
         }
     }, [])
 
-    // Обработка сортировок
-    useEffect(()=>{
-        if (location !== "admin") return;
-        if (location === "order") return;
-        const isGenreDefault = selectedGenre === "-1" || selectedGenre?.id === 0 || selectedGenre === 0;
-        const isSortDefault = selectedSort === "-1" || selectedSort?.id === 0 || selectedSort === 0;
-
-        if (isGenreDefault && isSortDefault) return;
-
-        setHasError(false)
-        setIsLoading(true)
-
-        const sortId = selectedSort?.id ?? selectedSort ?? "-1";
-        const genreId = selectedGenre?.id ?? selectedGenre ?? "-1";
-
-        api.get(`/books/sorts/${sortId}/${genreId}`)
-            .then(resp => {
-                setItems(resp.data || [])
-                setIsLoading(false)
-            })
-            .catch(err => {
-                console.error(err)
-                setIsLoading(false)
-                setHasError(true)
-            })
-    }, [selectedGenre, selectedSort])
-
-    // Обработка инпута
+    // Фильтр жанра/сортировки/поиска через БД (только админ-каталог)
     useEffect(() => {
         if (location !== "admin") return;
-        if (location === "order") return;
+
+        const genreId = selectedGenre?.id ?? selectedGenre;
+        const sortId = selectedSort?.id ?? selectedSort;
         const search = inputData.trim();
 
-        if (!search) {
-            setHasError(false);
-            api.get('/books/all')
-                .then(resp => setItems(resp.data))
-                .catch(err => setHasError(true));
-            return;
+        setHasError(false);
+        setIsLoading(true);
+        setCurrentPage(1);
+
+        let url = '/books/all';
+
+        if (search !== "") {
+            url = `/books/sorts/input/${encodeURIComponent(search)}`;
+        } else if (genreId != -1 || sortId != -1) {
+            url = `/books/sorts/${sortId}/${genreId}`;
         }
 
-        setHasError(false);
+        if (search !== "") {
+            const timer = setTimeout(() => {
+                api.get(url)
+                    .then(resp => {
+                        setItems(resp.data || []);
+                        setIsLoading(false);
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        setIsLoading(false);
+                        setHasError(true);
+                    });
+            }, 400);
 
-        const timer = setTimeout(() => {
-            api.get(`/books/sorts/input/${encodeURIComponent(search)}`)
-                .then(resp => setItems(resp.data))
-                .catch(err => {
-                    console.error(err);
-                    setHasError(true);
-                });
-        }, 400);
+            return () => clearTimeout(timer);
+        }
 
-        return () => clearTimeout(timer);
-    }, [inputData, location]);
+        api.get(url)
+            .then(resp => {
+                setItems(resp.data || []);
+                setIsLoading(false);
+            })
+            .catch(err => {
+                console.error(err);
+                setIsLoading(false);
+                setHasError(true);
+            });
+    }, [selectedGenre, selectedSort, inputData, location]);
 
     if(isLoading && !hasError){
         return(

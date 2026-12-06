@@ -15,7 +15,7 @@ function SummaryBooksAvailable(){
     }, [])
 
     return(
-        <SummaryBlock count={countOnHandBooks} content={"Всего книг"}/>
+        <SummaryBlock count={countOnHandBooks} content={"В наличии"}/>
     )
 }
 

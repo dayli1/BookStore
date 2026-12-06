@@ -6,8 +6,8 @@ import SummaryOrder from "./Summary/Order/SummaryOrder"
 import Table from "../UI/Table/Table";
 
 function ManagePage({topTextBanner, middleTextBanner, bottomTextBanner, childrenBanner, location}){
-    const[selectedGenre, setSelectedGenre] = useState("-1")
-    const[selectedSort, setSelectedSort] = useState("-1")
+    const[selectedGenre, setSelectedGenre] = useState(-1)
+    const[selectedSort, setSelectedSort] = useState(-1)
     const[inputField, setInputField] = useState('')
 
     let summary = null
@@ -53,12 +53,14 @@ function ManagePage({topTextBanner, middleTextBanner, bottomTextBanner, children
 
             {summary ? <div>{summary}</div> : <></>}
 
-            <Filters 
-                hasHeader={false} 
-                inputTitle={"Поиск"} 
-                onGenreChange={setSelectedGenre}
-                onSortChange={setSelectedSort}
-                onInputChange={setInputField}/>
+            {location === "admin" ? (
+                <Filters 
+                    hasHeader={false} 
+                    inputTitle={"Поиск"} 
+                    onGenreChange={setSelectedGenre}
+                    onSortChange={setSelectedSort}
+                    onInputChange={setInputField}/>
+            ) : <></>}
 
             <div>{table}</div>
         </>

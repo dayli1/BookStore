@@ -6,8 +6,8 @@ import Banner from '../UI/Banner/Banner'
 import "../UI/Banner/Banner.css"
 
 function Catalog(){
-    const[selectedGenre, setSelectedGenre] = useState("-1")
-    const[selectedSort, setSelectedSort] = useState("-1")
+    const[selectedGenre, setSelectedGenre] = useState(-1)
+    const[selectedSort, setSelectedSort] = useState(-1)
     const[inputField, setInputField] = useState('')
 
     return(

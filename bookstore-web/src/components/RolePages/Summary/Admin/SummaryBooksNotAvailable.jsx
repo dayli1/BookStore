@@ -15,7 +15,7 @@ function SummaryBooksNotAvailable(){
     }, [])
 
     return(
-        <SummaryBlock count={countWaitReceipt} content={"Всего книг"}/>
+        <SummaryBlock count={countWaitReceipt} content={"Ожидают поступления"}/>
     )
 }
 

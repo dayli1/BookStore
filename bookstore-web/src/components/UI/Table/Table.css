@@ -6,6 +6,7 @@
 
     display: flex;
 
+    margin-top: 32px;
     padding-left: var(--container-offset);
     padding-right: var(--container-offset);
     box-sizing: border-box;

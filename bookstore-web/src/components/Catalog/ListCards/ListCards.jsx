@@ -6,75 +6,57 @@ import api from "../../../api";
 import "./ListCards.css";
 import ErrorLoading from "../../Error/ErrorLoading";
 
-function ListCards({selectedGenre = "0", selectedSort = "0", input = ''}){
+function ListCards({selectedGenre = "-1", selectedSort = "-1", input = ''}){
     const [currentPage, setCurrentPage] = useState(1)
     const [books, setBooks] = useState([])
     const [isLoading, setIsLoading] = useState(true)
     const [hasError, setHasError] = useState(false)
 
     useEffect(()=>{
-        api.get('/books/all')
-            .then(response => {
-                setBooks(response.data)
-                setIsLoading(false)
-            })
-            .catch(err => {
-                console.log(err)
-                setHasError(true)
-                setIsLoading(false)
-            })
-    }, [])
-
-    // Обработка жанра и сортировки
-    useEffect(()=>{
-        const isGenreDefault = selectedGenre === "-1" || selectedGenre?.id === 0 || selectedGenre === 0;
-        const isSortDefault = selectedSort === "-1" || selectedSort?.id === 0 || selectedSort === 0;
-
-        if (isGenreDefault && isSortDefault) return;
-
-        setHasError(false)
-        setIsLoading(true)
-
-        const sortId = selectedSort?.id ?? selectedSort ?? "-1";
-        const genreId = selectedGenre?.id ?? selectedGenre ?? "-1";
-
-        api.get(`/books/sorts/${sortId}/${genreId}`)
-            .then(resp => {
-                setItems(resp.data || [])
-                setIsLoading(false)
-            })
-            .catch(err => {
-                console.error(err)
-                setIsLoading(false)
-                setHasError(true)
-            })
-    }, [selectedGenre, selectedSort])
-
-   useEffect(() => {
         const search = input.trim();
-
-        if (!search) {
-            setHasError(false);
-            api.get('/books/all')
-                .then(resp => setBooks(resp.data))
-                .catch(err => setHasError(true));
-            return;
-        }
+        const genreId = selectedGenre?.id ?? selectedGenre;
+        const sortId = selectedSort?.id ?? selectedSort;
 
         setHasError(false);
+        setIsLoading(true);
+        setCurrentPage(1);
 
-        const timer = setTimeout(() => {
-            api.get(`/books/sorts/input/${encodeURIComponent(search)}`)
-                .then(resp => setBooks(resp.data))
-                .catch(err => {
-                    console.error(err);
-                    setHasError(true);
-                });
-        }, 400);
+        let url = '/books/all';
 
-        return () => clearTimeout(timer);
-    }, [input]);
+        if (search !== "") {
+            url = `/books/sorts/input/${encodeURIComponent(search)}`;
+        } else if (genreId != -1 || sortId != -1) {
+            url = `/books/sorts/${sortId}/${genreId}`;
+        }
 
+        if (search !== "") {
+            const timer = setTimeout(() => {
+                api.get(url)
+                    .then(resp => {
+                        setBooks(resp.data || []);
+                        setIsLoading(false);
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        setIsLoading(false);
+                        setHasError(true);
+                    });
+            }, 400);
+
+            return () => clearTimeout(timer);
+        }
+
+        api.get(url)
+            .then(resp => {
+                setBooks(resp.data || []);
+                setIsLoading(false);
+            })
+            .catch(err => {
+                console.error(err);
+                setIsLoading(false);
+                setHasError(true);
+            });
+    }, [selectedGenre, selectedSort, input])
 
     if (isLoading && !hasError){
         return(

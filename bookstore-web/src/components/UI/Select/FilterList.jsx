@@ -27,11 +27,11 @@ function FilterList({onSelect=()=>{}, startSelected = "-1", type, title}){
         const selectedId = e.target.value
 
         if(selectedId === "-1"){
-            onSelect({id: 0, name: "all"})
+            onSelect({id: -1, name: "all"})
         }
         else{
             const obj = filter.find(x => x.id.toString() === selectedId);
-            onSelect(obj);
+            if(obj) onSelect(obj);
         }
     }
 
