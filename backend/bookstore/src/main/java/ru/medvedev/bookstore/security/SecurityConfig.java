@@ -59,8 +59,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, "/api/books/**").hasAuthority("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/order/**").hasAuthority("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/api/order/**").hasAuthority("ADMIN")
-
-
+                        
                         .requestMatchers("/api/auth/login").permitAll()
                         .requestMatchers("/api/auth/register").permitAll()
                         .requestMatchers("/api/auth/me").permitAll()
