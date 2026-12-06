@@ -51,7 +51,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/sort/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/users/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/authors/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/order/create").permitAll()
+
+                        .requestMatchers(HttpMethod.POST, "/api/order/create").authenticated()
 
                         .requestMatchers(HttpMethod.POST, "/api/books/**").hasAuthority("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/books/**").hasAuthority("ADMIN")
@@ -59,7 +60,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, "/api/books/**").hasAuthority("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/order/**").hasAuthority("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/api/order/**").hasAuthority("ADMIN")
-                        
+
                         .requestMatchers("/api/auth/login").permitAll()
                         .requestMatchers("/api/auth/register").permitAll()
                         .requestMatchers("/api/auth/me").permitAll()

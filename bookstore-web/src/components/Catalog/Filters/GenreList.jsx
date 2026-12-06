@@ -5,7 +5,7 @@ import api from "../../../api";
 import './Filters.css';
 import Select from "../../UI/Select/Select";
 
-function GenreList({widthNum = 0, handleSelected = () => {}, initSelected = "-1"}){
+function GenreList({handleSelected = () => {}, initSelected = "-1"}){
     const [genres, setGenres] = useState([]);
 
     useEffect(()=>{
@@ -18,7 +18,7 @@ function GenreList({widthNum = 0, handleSelected = () => {}, initSelected = "-1"
         const selectedId = e.target.value
 
         if(selectedId === "-1"){
-            handleSelected({id: 0, name: "all"})
+            handleSelected({id: -1, name: "all"})
         }
         else{
             const genreObj = genres.find(g => g.id.toString() === selectedId);

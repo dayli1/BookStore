@@ -43,12 +43,12 @@ public class BookController {
 
     @GetMapping("/{id}/cover")
     public ResponseEntity<byte[]> getBookCoverById(@PathVariable Long id){
-        Optional<Book> book = repository.findById(id);
+        byte[] coverBytes = service.getBookCoverById(id);
 
-        if(book.isEmpty())
+        if(coverBytes == null)
             return ResponseEntity.notFound().build();
 
-        return ResponseEntity.ok().contentType(MediaType.IMAGE_JPEG).body(book.get().getCover());
+        return ResponseEntity.ok().contentType(MediaType.IMAGE_JPEG).body(coverBytes);
     }
 
     @GetMapping("/{id}")
@@ -65,7 +65,12 @@ public class BookController {
     @PostMapping("/{id}/upload-image")
     public void insertCoverForBook(@PathVariable Long id, @RequestParam("file") MultipartFile file){
         try{
-            Book book = repository.findById(id).get();
+            Optional<Book> bookOptional = repository.findById(id);
+
+            if(bookOptional.isEmpty())
+                return;
+
+            Book book = bookOptional.get();
             byte[] img = file.getBytes();
             book.setCover(img);
             repository.save(book);
@@ -75,7 +80,7 @@ public class BookController {
     }
 
     @PostMapping(value = "/create", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<Book> create(@RequestPart("book") BookDto book, @RequestPart(value = "cover", required = false) MultipartFile cover){
+    public ResponseEntity<Boolean> create(@RequestPart("book") BookDto book, @RequestPart(value = "cover", required = false) MultipartFile cover){
         Book result = null;
         byte[] img = null;
         try {
@@ -87,14 +92,14 @@ public class BookController {
             if(result == null)
                 return ResponseEntity.noContent().build();
 
-            return ResponseEntity.ok().body(result);
+            return ResponseEntity.ok().body(true);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
     @PatchMapping(value = "/update", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<Book> update(@RequestPart("book") BookDto book, @RequestPart(value = "cover", required = false) MultipartFile cover){
+    public ResponseEntity<Boolean> update(@RequestPart("book") BookDto book, @RequestPart(value = "cover", required = false) MultipartFile cover){
         Book result = null;
         byte[] img = null;
         try {
@@ -106,9 +111,9 @@ public class BookController {
             if(result == null)
                 return ResponseEntity.status(404).build();
 
-            return ResponseEntity.ok().body(result);
+            return ResponseEntity.ok().body(true);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            return ResponseEntity.noContent().build();
         }
     }
 

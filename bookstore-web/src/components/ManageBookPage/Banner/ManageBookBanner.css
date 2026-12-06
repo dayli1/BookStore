@@ -1,4 +1,4 @@
-.banner{
+.manage-book-banner{
     width: 100%;
     height: 180px;
 
@@ -14,7 +14,7 @@
     background-color: var(--color-bg);
 }
 
-.banner__add-btn{
+.manage-book-banner__add-btn{
     width: 224px;
     height: 44px;
 
@@ -33,7 +33,7 @@
 }
 
 
-.banner__title-panel{
+.manage-book-banner__title-panel{
     text-transform: uppercase;
 
     font-size: 12px;
@@ -44,7 +44,7 @@
     padding-bottom: 18px;
 }
 
-.banner__title-main{
+.manage-book-banner__title-main{
     font-family: var(--font-heading);
 
     font-size: 36px;
@@ -55,7 +55,7 @@
     padding-bottom: 16px;
 }
 
-.banner__desc{
+.manage-book-banner__desc{
     font-size: 16px;
     line-height: 24px;
     color: var(--color-muted);

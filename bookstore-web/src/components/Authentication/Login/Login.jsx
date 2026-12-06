@@ -3,29 +3,31 @@ import eyeIcon from '../../../assets/eye.svg'
 
 import "../Authentication.css"
 import { useEffect, useState } from "react"
-import api from "../../../api"
+import { useAuth } from "../../Contexts/AuthProvider"
 
 function Login(){
-    const navigate = useNavigate();
     const[email, setEmail] = useState("")
     const[password, setPass] = useState("")
     const[isShowPassword, setIsShowPassword] = useState(false)
     const[isWrongAuth, setIsWrongAuth] = useState(false)
+    const { login } = useAuth()
+
+    useEffect(()=>{
+        if(isWrongAuth)
+            setIsWrongAuth(false)
+    }, [email, password])
 
     const handleLogin = () =>{
-        api.post('/auth/login', {email, password})
-            .then(resp => {
-                if(resp.data != null){
-                    navigate('/catalog')
+        setIsWrongAuth(false)
+
+        login(email, password)
+            .catch(error => {
+                if (error.response?.status === 401) {
+                    setIsWrongAuth(true);
+                } else {
+                    console.error(error);
                 }
             })
-            .catch(err => {
-                if(err.response?.status == 401){
-                    // TODO: обработка ошибки авторизации
-                    setIsWrongAuth(true)
-                }
-            })
-        
     }
 
     return(

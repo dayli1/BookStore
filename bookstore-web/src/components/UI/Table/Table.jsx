@@ -24,9 +24,11 @@ function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", locat
             .then(resp => {
                 setItems(resp.data)
                 setIsLoading(false)
+                setHasError(false)
             })
             .catch(err => {
                 setIsLoading(true)
+                setHasError(true)
                 console.error(err)
             })
     }, [refreshOrderList])
@@ -35,13 +37,15 @@ function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", locat
         if(location === "admin"){
             return;
         }
-        else if(location === "order"){
+        else if(location === "order" && !items){
             api.get('/order/all')
                 .then(response => {
                     setItems(response.data)
                     setIsLoading(false)
+                    setHasError(false)
                 })
                 .catch(error => {
+                    setIsLoading(true)
                     setHasError(true)
                     console.error(error)
                 })
@@ -55,8 +59,10 @@ function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", locat
                         .then(response => {
                             setItems(response.data)
                             setIsLoading(false)
+                            setHasError(false)
                         })
                         .catch(error => {
+                            setIsLoading(true)
                             setHasError(true)
                             console.error(error)
                         })
@@ -65,7 +71,7 @@ function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", locat
         }
     }, [])
 
-    // Фильтр жанра/сортировки/поиска через БД (только админ-каталог)
+    // Фильтр жанра/сортировки/поиска
     useEffect(() => {
         if (location !== "admin") return;
 
@@ -115,9 +121,7 @@ function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", locat
     }, [selectedGenre, selectedSort, inputData, location]);
 
     if(isLoading && !hasError){
-        return(
-            <p>Загрузка...</p>
-        )
+        return(<p>Загрузка...</p>)
     }
 
     if(hasError){

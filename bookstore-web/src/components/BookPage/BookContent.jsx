@@ -5,6 +5,7 @@ import "./BookContent.css"
 import "./ModalWindowPurchase.css"
 import Button from '../UI/Button/Button'
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../Contexts/AuthProvider'
 
 function BookContent({book}){
     const navigate = useNavigate()
@@ -12,40 +13,34 @@ function BookContent({book}){
     const[isPurchasePhase, setIsPurchasePhase] = useState(false)
     const[notLogin, setNotLogin] = useState(false)
     const[isSuccessPurchasePhase, setIsSuccessPurchasePhase] = useState(false)
+    const { user } = useAuth()
 
     const handlePurchase = () => {
-        let userId = null
-        api.get("/auth/me")
+        if(!user) {
+            setNotLogin(true)
+            return;
+        }
+
+        setNotLogin(false)
+
+        const order = {
+            id: null,
+            bookId: book.id,
+            userId: user.id,
+            statusId: 1
+        }
+
+        api.post("/order/create", order)
             .then(response => {
-                if(response.data == null || response.status == 204){
-                    setNotLogin(true)
-                    return;
+                if(response.status == 200){
+                    setIsPurchasePhase(false)
+                    setIsSuccessPurchasePhase(true)
                 }
-
-                userId = response.data.id
-
-                const order = {
-                    id: null,
-                    bookId: book.id,
-                    userId: userId,
-                    statusId: 1
+                else{
+                    setIsSuccessPurchasePhase(false)
                 }
-
-                console.log(order)
-
-                api.post("/order/create", order)
-                    .then(response => {
-                        if(response.status == 200){
-                            setIsPurchasePhase(false)
-                            setIsSuccessPurchasePhase(true)
-                        }
-                        else{
-                            setIsSuccessPurchasePhase(false)
-                        }
-                    })
-                    .catch(error => console.error(error))
             })
-            .catch(error => console.error(error))  
+            .catch(error => console.error(error))
     }
 
     return(

@@ -33,7 +33,7 @@
   font-size: 14px;
   line-height: 20px;
   color: var(--color-muted);
-  font-weight: var(--line-weight-medium);
+  font-weight: var(--font-weight-medium);
 
   margin-left: auto;
 }

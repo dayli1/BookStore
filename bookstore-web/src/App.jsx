@@ -1,7 +1,5 @@
 import Catalog from "./components/Catalog/Catalog"
-import { useState, useEffect } from "react";
 import {Routes, Route} from 'react-router-dom';
-import api from "./api";
 import Book from "./components/BookPage/Book";
 import Login from "./components/Authentication/Login/Login"
 import Registration from "./components/Authentication/Registration/Registration"
@@ -14,19 +12,11 @@ import AdminPage from "./components/RolePages/AdminPages/AdminPage"
 import OrderPage from "./components/RolePages/OrderPages/OrderPage"
 import UserPage from "./components/RolePages/UserPages/UserPage"
 import ProtectedRoute from './components/ProtectedRoute';
+import { useAuth } from "./components/Contexts/AuthProvider";
+import Error403 from "./components/Error/Error403";
 
 const App = () => {
-  const [user, setUser] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-        api.get('/auth/me')
-            .then(resp => {
-                if (resp.data) setUser(resp.data);
-            })
-            .catch(() => setUser(null))
-            .finally(() => setIsLoading(false));
-  }, []);
+  const { user, isLoading } = useAuth()
 
   if (isLoading) return <div>Загрузка...</div>;
 
@@ -37,7 +27,9 @@ const App = () => {
           <Route path="/" element={<Catalog />} />
           <Route path="/books/:id" element={<Book />}/>
 
-          <Route element={<ProtectedRoute user={user} allowedRoles={["admin"]} />}>
+          <Route path="/403" element={<Error403 />}/>
+
+          <Route element={<ProtectedRoute user={user} allowedRoles={[2]} />}>
             <Route path="/admin" element={<AdminPage />}/>
             <Route path="/manage-book" element={<ManageBook />}/>
             <Route path="/manage-book/:id" element={<ManageBook />}/>
@@ -48,10 +40,9 @@ const App = () => {
           <Route path="/contact-us" element={<ContactUs />}/>
           <Route path="/about-us" element={<AboutUs />}/>
           
-          <Route element={<ProtectedRoute user={user} />}>
+          <Route element={<ProtectedRoute user={user} allowedRoles={[1, 2]}/>}>
             <Route path="/bought-books" element={<UserPage />}/>
           </Route>
-          
         </Route>
         
         <Route path="/auth/login" element={<Login />}/>

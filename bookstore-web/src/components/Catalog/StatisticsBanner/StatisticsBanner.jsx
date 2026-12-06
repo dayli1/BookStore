@@ -5,10 +5,10 @@ import "./StatisticsBanner.css";
 import Banner from "../../UI/Banner/Banner";
 
 function StatisticsBanner(){
-    const [booksCount, setBooksCount] = useState(0);
-    const [authorsCount, setAuthorsCount] = useState(0);
-    const [genresCount, setGenresCount] = useState(0);
-    const [usersCount, setUsersCount] = useState(0);
+    const [booksCount, setBooksCount] = useState('...');
+    const [authorsCount, setAuthorsCount] = useState('...');
+    const [genresCount, setGenresCount] = useState('...');
+    const [usersCount, setUsersCount] = useState('...');
 
     useEffect(()=>{
         api.get('/books/count')

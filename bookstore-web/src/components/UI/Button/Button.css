@@ -9,7 +9,7 @@
     background-color: var(--color-accent);
 
     color: var(--color-surface);
-    font-family: 14px;
+    font-size: 14px;
     line-height: 20px;
 
     cursor: pointer;
@@ -28,7 +28,7 @@
 
     font-size: 14px;
     line-height: 20px;
-    font-weight: var(--line-weight-medium);
+    font-weight: var(--font-weight-medium);
 }
 .button-white:hover{
     background-color: var(--color-surface-hover);

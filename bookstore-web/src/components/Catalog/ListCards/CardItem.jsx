@@ -1,28 +1,29 @@
-import {Link} from 'react-router-dom';
+import {useNavigate} from 'react-router-dom';
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 import "./ListCards.css";
 import { useState } from 'react';
 import Button from '../../UI/Button/Button';
 
 function CardItem({book}){
+    const navigate = useNavigate()
     const[isLoadingCover, setIsLoadingCover] = useState(false)
 
     return(
         <div className="list-cards__book">
             {isLoadingCover ? <CoverTemp title={book.title}/> : 
                 <img className="book-cover" 
-                    src={`http://localhost:8080/api/books/${book.id}/cover`} 
+                    src={`${API_URL}/books/${book.id}/cover`} 
                     alt={`Обложка книги ${book.title}`}
                     loading="lazy"
                     onError={() => setIsLoadingCover(true)}
                 />}
             <p className="book-title">{book.title}</p>
             <div className="book-content">
-                <p className="book-author">{book.author.surname} {book.author.name}</p>
+                <p className="book-author">{book.author?.surname} {book.author?.name}</p>
                 <p className="book-price">{book.price} руб.</p>
-                <Link to={"/books/"+book.id}>
-                    <Button children={"Подробнее"}/>
-                </Link>
+                <Button onClick={() => navigate(`/books/${book.id}`)} children={"Подробнее"}/>
             </div>
             
         </div>

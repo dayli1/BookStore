@@ -1,28 +1,19 @@
-import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
-import api from "../../api";
+import { useAuth } from "../Contexts/AuthProvider";
 
 import "./Header.css"
 import Button from '../UI/Button/Button';
 
-
 function HeaderButtons(){
-     const navigate = useNavigate()
-    const[user, setUser] = useState(null)
-    
-    useEffect(()=>{
-        api.get("/auth/me")
-            .then(resp => setUser(resp.data))
-            .catch(err => console.error(err))
-    }, [])
+    const navigate = useNavigate()
+    const { user, isLoading, logout } = useAuth()
+
+    if(isLoading){
+        return (<p>Загрузка...</p>)
+    }
 
     const handleLogout = () => {
-        api.post("/auth/logout")
-            .then(resp => {
-                setUser(null) 
-                navigate('/auth/login')
-            })
-            .catch(err => console.error(err))
+       logout();
     }
 
     const showWelcomeForm = (userName, isLogin) => {

@@ -6,21 +6,27 @@ import api from "../../../api";
 function BookCount(){
     const [count, setCount] = useState(0);
     const [isLoading, setLoading] = useState(true);
+    const [hasError, setHasError] = useState(false)
     
     useEffect(() =>{
         api.get('/books/count')
             .then(resp => {
                 setCount(resp.data)
                 setLoading(false)
+                setHasError(false)
             })
             .catch(error => {
                 setLoading(false);
-                return (<p>...</p>)
+                setHasError(true)
             })
     }, []);
 
     if(isLoading){
         return (<p>Загружается...</p>)
+    }
+
+    if(hasError){
+        return(<p>... книг</p>)
     }
 
     return(<p>{count} книг</p>)

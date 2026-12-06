@@ -16,18 +16,9 @@ import ru.medvedev.bookstore.repositories.UserRepository;
 public class UserController {
     @Autowired
     private UserRepository repository;
-    @Autowired
-    private UserMapper userMapper;
-
-    @Autowired
-    private BCryptPasswordEncoder bCryptPasswordEncoder;
 
     @GetMapping("/count")
     public long getCountUsers(){
         return repository.count();
     }
-
-
-
-
 }

@@ -16,8 +16,6 @@ import java.util.List;
 @RequestMapping("/api/genres")
 public class GenreController {
     @Autowired
-    private GenreRepository repository;
-    @Autowired
     private GenreService service;
 
     @GetMapping("/count")

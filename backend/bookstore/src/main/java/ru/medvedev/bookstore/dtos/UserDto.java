@@ -9,6 +9,5 @@ import ru.medvedev.bookstore.entities.Role;
 public class UserDto {
     protected Long id;
     private Role role;
-    private String password;
     private String email;
 }

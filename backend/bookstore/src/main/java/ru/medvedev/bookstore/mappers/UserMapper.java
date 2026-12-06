@@ -17,7 +17,6 @@ public class UserMapper implements Mapper<UserDto, User>{
         return UserDto.builder()
                 .id(entity.getId())
                 .email(entity.getEmail())
-                .password(entity.getPassword())
                 .role(roleRepository.findById(entity.getRoleId()).get())
                 .build();
     }

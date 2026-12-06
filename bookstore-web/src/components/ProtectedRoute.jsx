@@ -5,10 +5,11 @@ function ProtectedRoute({ user, allowedRoles }) {
         return <Navigate to="/auth/login" replace />;
     }
 
-    const userRole = user.role?.name?.toLowerCase(); // админ или юзер
+    // roleId 1 = пользователь, roleId 2 = администратор
+    const roleId = Number(user.role?.id);
 
-    if (allowedRoles && !allowedRoles.includes(userRole)) {
-        return <Navigate to="/catalog" replace />;
+    if (allowedRoles && !allowedRoles.includes(roleId)) {
+        return <Navigate to="/403" replace />;
     }
 
     return <Outlet />;

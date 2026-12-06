@@ -71,15 +71,15 @@ public class BookService {
 
             Book rawBook = founded.get();
 
-            if(rawBook.getTitle() != null)
+            if(rawBook.getTitle() != null && book.getTitle() != null)
                 rawBook.setTitle(book.getTitle());
-            if(rawBook.getDesc() != null)
+            if(rawBook.getDesc() != null && book.getDesc() != null)
                 rawBook.setDesc(book.getDesc());
-            if(rawBook.getPrice() != null)
+            if(rawBook.getPrice() != null && book.getPrice() != null)
                 rawBook.setPrice(book.getPrice());
-            if(rawBook.getYear() != null)
+            if(rawBook.getYear() != null && book.getYear() != null)
                 rawBook.setYear(book.getYear());
-            if(rawBook.getGenreId() != null)
+            if(rawBook.getGenreId() != null && book.getGenre() != null)
                 rawBook.setGenreId(book.getGenre().getId());
 
             Author inputAuthor = new Author();
@@ -143,5 +143,14 @@ public class BookService {
     public List<BookDto> getAllBySort(String data){
         List<Book> rawBooks = repository.findAllByData(data);
         return rawBooks.stream().map(book -> bookMapper.toDto(book)).toList();
+    }
+
+    public byte[] getBookCoverById(Long id) {
+        Optional<Book> book = repository.findById(id);
+
+        if(book.isEmpty())
+            return null;
+
+        return book.get().getCover();
     }
 }

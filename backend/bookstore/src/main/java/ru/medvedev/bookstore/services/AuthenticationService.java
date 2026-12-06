@@ -33,7 +33,6 @@ public class AuthenticationService {
     private SecurityContextRepository securityContextRepository;
 
     public UserDto registration(User user){
-
         User founded = userRepository.findByEmail(user.getEmail());
 
         if(founded != null)

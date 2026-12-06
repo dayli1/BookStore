@@ -2,45 +2,39 @@ import { Link } from "react-router-dom"
 import eyeIcon from '../../../assets/eye.svg'
 
 import "../Authentication.css"
-import { useEffect, useRef, useState } from "react"
-import api from "../../../api"
+import { useEffect, useState } from "react"
+import { useAuth } from "../../Contexts/AuthProvider"
 
 function Registration(){
     const[email, setEmail] = useState("")
     const[password, setPass] = useState("")
     const[passCopy, setPassCopy] = useState("")
 
-    const[user, setUser] = useState(null)
     const[userCreated, setUserCreated] = useState(false)
 
     const[isShowPassword, setIsShowPassword] = useState(false)
     const[isWrongInput, setIsWrongInput] = useState(false)
+
     const[error409, setError409] = useState(false)
 
-    const handleRegistration = () =>{
+    const { registration } = useAuth()
 
+    const handleRegistration = () =>{
         if(!(password === passCopy)){
             setIsWrongInput(true)
             return
         }
-           
 
-        api.post('/auth/register', {email, password})
-            .then(resp => {
-                setUser(resp.data)
-                setUserCreated(true)
-            })
-            .catch(err => {
+        setIsWrongInput(false)
+           
+        registration(email, password)
+            .catch(error => {
                 setUserCreated(false)
-                if(err.status == 409){
+                if(error.response.status == 409){
                     setError409(true)
                     console.error("Такой пользователь уже существует!")
                 }
             })
-    }
-
-    if(userCreated){
-        console.log("Здравствуйте, " + user.email)
     }
 
     return( 
