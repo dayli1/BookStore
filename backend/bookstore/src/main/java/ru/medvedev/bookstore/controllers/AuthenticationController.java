@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
-import ru.medvedev.bookstore.Services.AuthenticationService;
+import ru.medvedev.bookstore.services.AuthenticationService;
 import ru.medvedev.bookstore.dtos.UserDto;
 import ru.medvedev.bookstore.entities.User;
 import org.springframework.security.core.Authentication;

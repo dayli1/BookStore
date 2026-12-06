@@ -5,6 +5,8 @@ import AboutAuthor from "./AboutAuthor";
 import BookContent from "./BookContent";
 
 import "./Book.css"
+import ErrorBlock from "../Error/ErrorBlock";
+import Error404 from "../Error/Error404";
 
 
 function Book(){
@@ -18,7 +20,7 @@ function Book(){
   }, [id]);
 
     if (!book) {
-        return <div style={{ padding: '120px', textAlign: 'center' }}>Загрузка книги...</div>;
+        return <Error404 />
     }
 
   return(

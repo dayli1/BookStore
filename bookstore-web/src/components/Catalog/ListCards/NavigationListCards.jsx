@@ -2,7 +2,7 @@ import NavButton from "./NavButton";
 
 import "./NavigationListCards.css";
 
-function NavigationListCards({books, page, onPageChange, booksToShow, startIndex}){
+function NavigationListCards({books, page, onPageChange, booksToShow, startIndex, itemLabel="книг"}){
     let countPages = Math.ceil(books.length / 10)
     let pagesArray = [];
 
@@ -37,13 +37,13 @@ function NavigationListCards({books, page, onPageChange, booksToShow, startIndex
         <div className="nav-list-cards">
             <div className="nav-list-cards__content">
                 <p className="nav-list-cards__content-p">
-                    Показано {booksToShow.length > 0 ? startIndex + 1 : 0}-{startIndex + booksToShow.length} из {books.length} книг
+                    Показано {booksToShow.length > 0 ? startIndex + 1 : 0}-{startIndex + booksToShow.length} из {books.length} {itemLabel}
                 </p>
                 <div className="nav-list-cards__content-btns">
                     <NavButton text={"Назад"} onClick={prevPage} />
                     
                     {pagesArray.map((item, index) => {
-                        if(item == '...'){
+                        if(item === '...'){
                             return <span key={`dots-${index}`} className="paggination-dots">...</span>
                         }
                         return(

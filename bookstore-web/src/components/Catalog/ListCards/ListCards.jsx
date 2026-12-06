@@ -4,11 +4,13 @@ import Cards from "./Cards";
 import api from "../../../api";
 
 import "./ListCards.css";
+import ErrorLoading from "../../Error/ErrorLoading";
 
 function ListCards({selectedGenre = "0", selectedSort = "0", input = ''}){
     const [currentPage, setCurrentPage] = useState(1)
     const [books, setBooks] = useState([])
     const [isLoading, setIsLoading] = useState(true)
+    const [hasError, setHasError] = useState(false)
 
     useEffect(()=>{
         api.get('/books/all')
@@ -18,43 +20,73 @@ function ListCards({selectedGenre = "0", selectedSort = "0", input = ''}){
             })
             .catch(err => {
                 console.log(err)
-                setIsLoading(true)
+                setHasError(true)
+                setIsLoading(false)
             })
     }, [])
 
+    // Обработка жанра и сортировки
     useEffect(()=>{
-        if(selectedGenre == "-1" && selectedSort.id == 0)
-            return;
+        const isGenreDefault = selectedGenre === "-1" || selectedGenre?.id === 0 || selectedGenre === 0;
+        const isSortDefault = selectedSort === "-1" || selectedSort?.id === 0 || selectedSort === 0;
 
-        const sortId = selectedSort?.id || selectedSort || -1; 
-        const genreId = selectedGenre?.id || selectedGenre || -1;
+        if (isGenreDefault && isSortDefault) return;
+
+        setHasError(false)
+        setIsLoading(true)
+
+        const sortId = selectedSort?.id ?? selectedSort ?? "-1";
+        const genreId = selectedGenre?.id ?? selectedGenre ?? "-1";
 
         api.get(`/books/sorts/${sortId}/${genreId}`)
-            .then(resp => setBooks(resp.data))
-            .catch(err => console.error(err))
+            .then(resp => {
+                setItems(resp.data || [])
+                setIsLoading(false)
+            })
+            .catch(err => {
+                console.error(err)
+                setIsLoading(false)
+                setHasError(true)
+            })
     }, [selectedGenre, selectedSort])
 
-    useEffect(() => {
+   useEffect(() => {
         const search = input.trim();
 
-        if (!search) return;
+        if (!search) {
+            setHasError(false);
+            api.get('/books/all')
+                .then(resp => setBooks(resp.data))
+                .catch(err => setHasError(true));
+            return;
+        }
+
+        setHasError(false);
 
         const timer = setTimeout(() => {
             api.get(`/books/sorts/input/${encodeURIComponent(search)}`)
                 .then(resp => setBooks(resp.data))
-                .catch(err => console.error(err));
+                .catch(err => {
+                    console.error(err);
+                    setHasError(true);
+                });
         }, 400);
 
         return () => clearTimeout(timer);
     }, [input]);
 
-    if (isLoading){
+
+    if (isLoading && !hasError){
         return(
             <div className="list-cards-loading">
                 <p>Достаем книги с полок... Перелистываем страницы...</p><br></br>
                 <p>Пожалуйста, подождите пару мгновений. Обычно, загрузка быстрая.</p>
             </div>
         )
+    }
+
+    if(hasError){
+        return(<ErrorLoading />)
     }
 
     const booksPerPage = 10

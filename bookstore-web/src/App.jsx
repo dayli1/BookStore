@@ -4,14 +4,13 @@ import Book from "./components/BookPage/Book";
 import Login from "./components/Authentication/Login/Login"
 import Registration from "./components/Authentication/Registration/Registration"
 import MainLayout from "./components/MainLayout";
-import AdminPage from "./components/AdminPage/AdminPage";
 import ManageBook from "./components/ManageBookPage/ManageBook";
 import DeliverAndOrder from "./components/DeliverAndOrder/DeliverAndOrder";
 import ContactUs from "./components/ContactUs/ContactUs";
 import AboutUs from "./components/AboutUs/AboutUs";
-import ManageOrder from "./components/AdminPage/ManageOrder/ManageOrder";
-import ManageBooks from "./components/AdminPage/ManageBooks";
-import BoughtBooks from "./components/BoughtBooks/BoughtBooks";
+import AdminPage from "./components/RolePages/AdminPages/AdminPage"
+import OrderPage from "./components/RolePages/OrderPages/OrderPage"
+import UserPage from "./components/RolePages/UserPages/UserPage"
 
 const App = () => {
   return(
@@ -20,14 +19,14 @@ const App = () => {
           <Route path="/catalog" element={<Catalog />} />
           <Route path="/" element={<Catalog />} />
           <Route path="/books/:id" element={<Book />}/>
-          <Route path="/admin" element={<ManageBooks />}/>
+          <Route path="/admin" element={<AdminPage />}/>
           <Route path="/manage-book" element={<ManageBook />}/>
           <Route path="/manage-book/:id" element={<ManageBook />}/>
           <Route path="/deliver-and-order" element={<DeliverAndOrder />}/>
           <Route path="/contact-us" element={<ContactUs />}/>
           <Route path="/about-us" element={<AboutUs />}/>
-          <Route path="/manage-order" element={<ManageOrder />}/>
-          <Route path="/bought-books" element={<BoughtBooks />}/>
+          <Route path="/manage-order" element={<OrderPage />}/>
+          <Route path="/bought-books" element={<UserPage />}/>
         </Route>
         
         <Route path="/auth/login" element={<Login />}/>

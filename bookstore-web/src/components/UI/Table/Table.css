@@ -98,3 +98,20 @@
 .table__body-edit:hover{
     text-decoration: underline;
 }
+
+.table__body-status-cancel,
+.table__body-status-issued,
+.table__body-status-performing{
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-accent);
+    font-weight: var( --font-weight-medium);
+}
+
+.table__body-status-issued{
+    color: var(--color-success);
+}
+
+.table__body-status-cancel{
+    color: var(--color-danger);
+}

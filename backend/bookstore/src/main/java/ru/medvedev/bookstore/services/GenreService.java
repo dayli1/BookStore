@@ -1,4 +1,4 @@
-package ru.medvedev.bookstore.Services;
+package ru.medvedev.bookstore.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

@@ -1,17 +1,15 @@
-package ru.medvedev.bookstore.Services;
+package ru.medvedev.bookstore.services;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ru.medvedev.bookstore.dtos.BookDto;
-import ru.medvedev.bookstore.dtos.OrderDto;
 import ru.medvedev.bookstore.entities.Author;
 import ru.medvedev.bookstore.entities.Book;
 import ru.medvedev.bookstore.mappers.BookMapper;
 import ru.medvedev.bookstore.repositories.AuthorRepository;
 import ru.medvedev.bookstore.repositories.BookRepository;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -145,19 +143,5 @@ public class BookService {
     public List<BookDto> getAllBySort(String data){
         List<Book> rawBooks = repository.findAllByData(data);
         return rawBooks.stream().map(book -> bookMapper.toDto(book)).toList();
-    }
-
-    public List<BookDto> getAllByUserId(Long userId) {
-        List<OrderDto> orders = orderService.getAllOrdersByUserId(userId);
-
-        if(orders.isEmpty())
-            return List.of();
-
-        List<BookDto> books = new ArrayList<>();
-
-        for(OrderDto order : orders)
-            books.add(order.getBook());
-
-        return books;
     }
 }

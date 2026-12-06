@@ -1,12 +1,14 @@
-package ru.medvedev.bookstore.Services;
+package ru.medvedev.bookstore.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import ru.medvedev.bookstore.dtos.BookDto;
 import ru.medvedev.bookstore.dtos.OrderDto;
 import ru.medvedev.bookstore.entities.Order;
 import ru.medvedev.bookstore.mappers.OrderMapper;
 import ru.medvedev.bookstore.repositories.OrderRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -53,5 +55,17 @@ public class OrderService {
     public List<OrderDto> getAllOrdersByUserId(Long id){
         List<Order> orders = repository.findAllByUserId(id);
         return orders.stream().map(order -> mapper.toDto(order)).toList();
+    }
+
+    public long countByOpenId(Long id) {
+        return repository.countByStatusId(id);
+    }
+
+    public long countByCloseId(Long id) {
+        return repository.countByStatusId(id);
+    }
+
+    public long countByRefuseId(Long id) {
+        return repository.countByStatusId(id);
     }
 }

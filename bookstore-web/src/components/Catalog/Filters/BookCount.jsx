@@ -13,9 +13,9 @@ function BookCount(){
                 setCount(resp.data)
                 setLoading(false)
             })
-            .catch(err => {
-                console.error("Ошибка при получении данных", error);
+            .catch(error => {
                 setLoading(false);
+                return (<p>...</p>)
             })
     }, []);
 

@@ -4,7 +4,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ru.medvedev.bookstore.Services.OrderService;
+import ru.medvedev.bookstore.dtos.BookDto;
+import ru.medvedev.bookstore.services.OrderService;
 import ru.medvedev.bookstore.dtos.OrderDto;
 import ru.medvedev.bookstore.entities.Order;
 
@@ -29,9 +30,20 @@ public class OrderController {
 
     @GetMapping("/count")
     public Long getAllCount(){return service.getAllCount();}
+    @GetMapping("/opened/count")
+    public long getCountOpenedOrders(){return service.countByOpenId(1L);}
+    @GetMapping("/closed/count")
+    public long getCountClosedOrders(){return service.countByCloseId(2L);}
+    @GetMapping("/refused/count")
+    public long getCountRefusedOrders(){return service.countByRefuseId(3L);}
 
     @GetMapping("/all")
     public List<OrderDto> getAll(){return service.getAll();}
+
+    @GetMapping("/all/{userId}")
+    public List<OrderDto> getAllBooksByUserId(@PathVariable Long userId){
+        return service.getAllOrdersByUserId(userId);
+    }
 
     @PatchMapping(value = "/confirm/{id}")
     public ResponseEntity<Boolean> confirm(@PathVariable Long id){

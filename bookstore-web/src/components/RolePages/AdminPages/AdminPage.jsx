@@ -1,12 +1,13 @@
-import AdminPage from "./AdminPage"
 import { useNavigate } from "react-router-dom"
-import Button from "../UI/Button/Button"
+import ManagePage from "../ManagePage"
+import Button from "../../UI/Button/Button"
 
-function ManageBooks(){
+function AdminPage(){
     const navigate = useNavigate()
 
     return(
-        <AdminPage 
+        <ManagePage
+            location={"admin"}
             topTextBanner={"панель администратора"}
             middleTextBanner={"Управление каталогом"}
             bottomTextBanner={"Добавляйте книги, обновляйте цены и следите за наличием."}
@@ -16,4 +17,4 @@ function ManageBooks(){
     )
 }
 
-export default ManageBooks
+export default AdminPage

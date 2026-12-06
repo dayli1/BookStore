@@ -6,14 +6,13 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import ru.medvedev.bookstore.Services.BookService;
+import ru.medvedev.bookstore.services.BookService;
 import ru.medvedev.bookstore.dtos.BookDto;
 import ru.medvedev.bookstore.entities.Book;
 import ru.medvedev.bookstore.mappers.BookMapper;
 import ru.medvedev.bookstore.repositories.BookRepository;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,11 +39,6 @@ public class BookController {
     @GetMapping("/all")
     public List<BookDto> getAllBooks(){
         return service.getAll();
-    }
-
-    @GetMapping("/all/{userId}")
-    public List<BookDto> getAllBooksByUserId(@PathVariable Long userId){
-        return service.getAllByUserId(userId);
     }
 
     @GetMapping("/{id}/cover")
