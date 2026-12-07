@@ -1,0 +1,6 @@
+*
+!backup_bookstore_db.sql
+!docker/
+!docker/init-db.sh
+!docker/single/
+!docker/single/**

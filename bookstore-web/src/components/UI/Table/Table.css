@@ -14,7 +14,6 @@
 
 .table{
     width: 1200px;
-    /* height: 304px; */
 
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -100,6 +99,8 @@
     text-decoration: underline;
 }
 
+.table__body-button-cancel,
+.table__body-button-confirm,
 .table__body-status-cancel,
 .table__body-status-issued,
 .table__body-status-performing{
@@ -115,4 +116,19 @@
 
 .table__body-status-cancel{
     color: var(--color-danger);
+}
+
+.table__body-button-confirm{
+    cursor: pointer;
+    color: var(--color-success);
+}
+
+.table__body-button-cancel{
+    cursor: pointer;
+    color: var(--color-danger);
+}
+
+.table__body-button-cancel:hover,
+.table__body-button-confirm:hover{
+    text-decoration: underline;
 }

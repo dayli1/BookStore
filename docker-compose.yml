@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:18-alpine
+    pull_policy: if_not_present
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: bookstore
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d bookstore"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+    volumes:
+      - bookstore_data:/var/lib/postgresql
+      - ./backup_bookstore_db.sql:/dump/backup.dump:ro
+      - ./docker/init-db.sh:/docker-entrypoint-initdb.d/01-restore.sh:ro
+
+  backend:
+    image: bookstore-backend:latest
+    pull_policy: never
+    build:
+      context: ./backend
+      dockerfile: dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/bookstore
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  frontend:
+    image: bookstore-frontend:latest
+    pull_policy: never
+    build:
+      context: ./bookstore-web
+      dockerfile: dockerfile
+    ports:
+      - "81:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  bookstore_data:

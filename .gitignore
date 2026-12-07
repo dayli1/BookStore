@@ -17,3 +17,5 @@ backend/bookstore/.idea/
 .DS_Store
 Thumbs.db
 .vscode/
+
+.tar

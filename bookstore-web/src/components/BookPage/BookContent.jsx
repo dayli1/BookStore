@@ -50,7 +50,7 @@ function BookContent({book}){
                     className="book__cover" 
                     alt="Обложка книги" 
                     loading="lazy"
-                    src={`http://localhost:8080/api/books/${book.id}/cover`} 
+                    src={`/api/books/${book.id}/cover`} 
                     onError={()=>setIsLoadingCover(true)}
                 />}
             

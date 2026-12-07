@@ -1,7 +1,5 @@
 import {useNavigate} from 'react-router-dom';
 
-const API_URL = import.meta.env.VITE_API_URL;
-
 import "./ListCards.css";
 import { useState } from 'react';
 import Button from '../../UI/Button/Button';
@@ -14,7 +12,7 @@ function CardItem({book}){
         <div className="list-cards__book">
             {isLoadingCover ? <CoverTemp title={book.title}/> : 
                 <img className="book-cover" 
-                    src={`${API_URL}/books/${book.id}/cover`} 
+                    src={`/api/books/${book.id}/cover`} 
                     alt={`Обложка книги ${book.title}`}
                     loading="lazy"
                     onError={() => setIsLoadingCover(true)}
