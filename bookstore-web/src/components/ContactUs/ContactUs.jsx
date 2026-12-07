@@ -24,7 +24,7 @@ function ContactUs(){
                         imgPath={clockIcon}
                         text={"Ежедневно с 10:00 до 21:00"}/>
                 </div>
-                <p className="info__github">GitHub проекта</p>
+                <a href="https://github.com/dayli1/BookStore" className="info__github">GitHub проекта</a>
             </div>
             <iframe className="info__map" src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d921.8998304753802!2d42.060435611643655!3d55.551361948629385!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sru!2sru!4v1796394201800!5m2!1sru!2sru" allowfullscreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin"></iframe>
         </div>
