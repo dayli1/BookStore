@@ -1,5 +1,6 @@
 package ru.medvedev.bookstore.controllers;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -9,6 +10,7 @@ import ru.medvedev.bookstore.entities.Genre;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/genres")
 public class GenreController {
@@ -17,11 +19,15 @@ public class GenreController {
 
     @GetMapping("/count")
     public long getCountGenres(){
-        return service.count();
+        long count = service.count();
+        log.info("Количество жанров: {}", count);
+        return count;
     }
 
     @GetMapping("/all")
     public List<Genre> getAllGenres(){
-        return service.getAll();
+        List<Genre> genres = service.getAll();
+        log.info("Список жанров отдан: {} шт.", genres.size());
+        return genres;
     }
 }
