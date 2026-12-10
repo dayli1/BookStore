@@ -4,13 +4,13 @@ import Footer from "./Footer/Footer";
 
 function MainLayout(){
     return(
-        <>
+        <div className="page">
             <Header/>
-            <main>
+            <main className="main-content">
                 <Outlet />
             </main>
             <Footer />
-        </>
+        </div>
     )
 }
 

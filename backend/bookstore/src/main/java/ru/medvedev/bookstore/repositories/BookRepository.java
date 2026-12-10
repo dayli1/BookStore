@@ -26,7 +26,6 @@ public interface BookRepository extends JpaRepository<Book, Long> {
     @Query("SELECT b FROM Book b JOIN Genre g ON b.genreId = :genreId ORDER BY b.year")
     List<Book> findAllByGenreIdAndOrderByYear(Long genreId);
 
-
     @Query("""
     SELECT b FROM Book b
     JOIN Author a ON b.authorId = a.id

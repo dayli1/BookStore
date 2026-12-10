@@ -1,9 +1,10 @@
-.main-content {
+.error-screen {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     flex: 1;
-    margin: 100px;
+    width: 100%;
 }
 
 .error {

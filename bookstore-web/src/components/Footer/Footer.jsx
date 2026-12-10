@@ -11,13 +11,13 @@ function Footer(){
                     <span>Книголист</span>
                     <span>Ваше место среди книг.</span>
                 </div>
-                <button 
+                <button
                     className="footer__btn"
                     onClick={() => navigate('/about-us')}>О магазине</button>
-                <button 
-                    className="footer__btn" 
+                <button
+                    className="footer__btn"
                     onClick={() => navigate('/deliver-and-order')}>Доставка и оплата</button>
-                <button 
+                <button
                     className="footer__btn"
                     onClick={() => navigate('/contact-us')}>Контакты</button>
             </div>

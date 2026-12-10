@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
-import NavigationListCards from "./NavigationListCards"
-import Cards from "./Cards";
+import NavigationListCards from "./Navigation/NavigationListCards"
+import Cards from "./Card/Cards";
 import api from "../../../api";
 
 import "./ListCards.css";
@@ -78,10 +78,10 @@ function ListCards({selectedGenre = "-1", selectedSort = "-1", input = ''}){
     return (
         <>
             <Cards books={booksToShow}/>
-            <NavigationListCards 
-                books={books} 
-                page={currentPage} 
-                onPageChange={setCurrentPage} 
+            <NavigationListCards
+                books={books}
+                page={currentPage}
+                onPageChange={setCurrentPage}
                 booksToShow={booksToShow}
                 startIndex={startIndex}/>
         </>

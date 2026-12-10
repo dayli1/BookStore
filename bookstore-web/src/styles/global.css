@@ -19,6 +19,11 @@ p, h1, h2, h3, h4, h5, h6, tr, th {
 #root {
   width: 100%;
   min-height: 100vh;
+}
+
+.page {
+  width: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
@@ -30,4 +35,28 @@ button {
 a {
   text-decoration: none;
   color: inherit;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding-left: var(--container-offset);
+  padding-right: var(--container-offset);
+}
+
+.banner,
+.about-author,
+.about-us,
+.deliver-page,
+.manage-book-banner {
+  width: calc(100% + 2 * var(--container-offset));
+  margin-left: calc(var(--container-offset) * -1);
+  margin-right: calc(var(--container-offset) * -1);
+  padding-left: var(--container-offset);
+  padding-right: var(--container-offset);
+  box-sizing: border-box;
 }

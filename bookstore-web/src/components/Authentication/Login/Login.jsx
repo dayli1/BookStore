@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 import eyeIcon from '../../../assets/eye.svg'
 
 import "../Authentication.css"
@@ -37,40 +37,40 @@ function Login(){
             <p className="auth__welcome">Рады видеть вас снова</p>
             <div className="auth__input-block">
                 <p className="auth__input-block-title">Электронная почта</p>
-                <input 
-                    className={isWrongAuth ? 
-                        "auth__input-block-input-wrong" : 
-                        "auth__input-block-input" 
+                <input
+                    className={isWrongAuth ?
+                        "auth__input-block-input-wrong" :
+                        "auth__input-block-input"
                     }
                     placeholder="Введите электронную почту"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}/>
-                {isWrongAuth ? 
+                {isWrongAuth ?
                     <p className="auth__input-block-hint">Проверьте почту</p> :
                     <></>
-                }    
+                }
             </div>
             <div className="auth__input-block">
                 <p className="auth__input-block-title">Пароль</p>
-                <input 
-                    className={isWrongAuth ? 
-                        "auth__input-block-input-wrong" : 
-                        "auth__input-block-input" 
+                <input
+                    className={isWrongAuth ?
+                        "auth__input-block-input-wrong" :
+                        "auth__input-block-input"
                     }
                     type={isShowPassword ? 'text': 'password'}
                     value={password}
                     onChange={(e) => setPass(e.target.value)}/>
-                {isWrongAuth ? 
+                {isWrongAuth ?
                     <p className="auth__input-block-hint">Проверьте пароль</p> :
                     <></>
-                }   
-                <img 
+                }
+                <img
                     className="auth__input-block-svg"
-                    src={eyeIcon} 
-                    alt="Иконка глаза" 
+                    src={eyeIcon}
+                    alt="Иконка глаза"
                     onClick={() => setIsShowPassword(!isShowPassword)}
-                />       
+                />
             </div>
             <button className="auth__btn" onClick={handleLogin}>Войти</button>
             <p className="auth__not-auth">Нет аккаунта?

@@ -43,25 +43,25 @@ function Filters({hasHeader, inputTitle, onGenreChange, onSortChange, onInputCha
                 <p className="filters__header-title">Книжная полка</p>
                 <div className="filters__header-counter"><BookCount /></div>
             </div>: <></>}
-            
+
             <div className="filters__content">
                 <div className="filters__content-input">
                     <p>{inputTitle}</p>
-                    <input 
+                    <input
                         value={inputData}
                         onChange={handleInput}
                         placeholder="Название, автор или ISBN" />
                 </div>
-                <ItemFilter 
+                <ItemFilter
                     title={"Жанр"}
-                    content={<FilterList 
+                    content={<FilterList
                                 onSelect={handleSelectedGenre}
                                 startSelected={selectedGenre}
                                 type="genre"
                                 title="Все жанры"/>}/>
-                <ItemFilter 
+                <ItemFilter
                     title={"Сортировка"}
-                    content={<FilterList 
+                    content={<FilterList
                                 onSelect={handleSelectedSort}
                                 startSelected={selectedSort}
                                 type="sort"
@@ -74,7 +74,7 @@ function Filters({hasHeader, inputTitle, onGenreChange, onSortChange, onInputCha
         </div>
     )
 }
-    
+
 function ItemFilter({title, content}){
     return(
         <div className="filters__content-item-filter">

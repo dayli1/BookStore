@@ -11,16 +11,16 @@ function ContactUs(){
                 <p className="info__title">Свяжитесь с нами</p>
                 <p className="info__hint">Есть вопросы по заказу или хотите порекомендовать книгу? Мы всегда на связи.</p>
                 <div className="info__contact-list">
-                    <ContactItem 
+                    <ContactItem
                         imgPath={pinIcon}
                         text={"г. Муром, ул. Орловская, д. 25Б"}/>
-                    <ContactItem 
+                    <ContactItem
                         imgPath={emailIcon}
                         text={"hello@knigolist.ru"}/>
-                    <ContactItem 
+                    <ContactItem
                         imgPath={phoneIcon}
                         text={"+7 (999) 123-45-67"}/>
-                    <ContactItem 
+                    <ContactItem
                         imgPath={clockIcon}
                         text={"Ежедневно с 10:00 до 21:00"}/>
                 </div>

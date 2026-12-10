@@ -7,7 +7,7 @@ function BookCount(){
     const [count, setCount] = useState(0);
     const [isLoading, setLoading] = useState(true);
     const [hasError, setHasError] = useState(false)
-    
+
     useEffect(() =>{
         api.get('/books/count')
             .then(resp => {
@@ -15,7 +15,7 @@ function BookCount(){
                 setLoading(false)
                 setHasError(false)
             })
-            .catch(error => {
+            .catch(() => {
                 setLoading(false);
                 setHasError(true)
             })

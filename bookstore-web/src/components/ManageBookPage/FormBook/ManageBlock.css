@@ -1,8 +1,6 @@
 .wrapper{
     width: 100%;
 
-    padding-left: var(--container-offset);
-    padding-right: var(--container-offset);
     padding-top: 32px;
     padding-bottom: 48px;
     box-sizing: border-box;
@@ -86,7 +84,7 @@
     flex-direction: row;
 
     align-items: center;
-    
+
     transition: background-color 0.3s ease;
     transition: border 0.3s ease;
 }
@@ -183,4 +181,3 @@
 
     animation: shake 0.4s ease-in-out;
 }
-

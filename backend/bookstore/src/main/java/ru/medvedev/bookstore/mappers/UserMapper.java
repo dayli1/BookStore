@@ -9,7 +9,6 @@ import ru.medvedev.bookstore.repositories.RoleRepository;
 @Component
 @AllArgsConstructor
 public class UserMapper implements Mapper<UserDto, User>{
-
     private final RoleRepository roleRepository;
 
     @Override

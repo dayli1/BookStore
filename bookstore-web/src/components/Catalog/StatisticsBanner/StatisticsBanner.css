@@ -4,6 +4,7 @@
 }
 .statistics-banner__right-block-elem{
   width: 123px;
+  animation: countAppear 0.8s ease-out forwards;
 }
 .statistics-banner__right-block-elem p:first-child{
   font-family: var(--font-heading);
@@ -15,4 +16,15 @@
   color: var(--color-muted);
   font-size: 12px;
   line-height: 18px;
+}
+
+@keyframes countAppear{
+  0%{
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100%{
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

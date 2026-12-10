@@ -15,7 +15,7 @@ function Info(){
             <div>
                 <p className="info__title-sub">03 / Опубликуйте</p>
                 <p className="info__content">Ваша книга появится в каталоге сразу после нажатия кнопки "Опубликовать книгу".</p>
-            </div>  
+            </div>
         </div>
     )
 }

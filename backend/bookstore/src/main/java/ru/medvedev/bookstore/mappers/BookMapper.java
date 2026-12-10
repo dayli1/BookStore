@@ -1,7 +1,6 @@
 package ru.medvedev.bookstore.mappers;
 
 import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import ru.medvedev.bookstore.dtos.BookDto;
 import ru.medvedev.bookstore.entities.Author;
@@ -14,7 +13,6 @@ import ru.medvedev.bookstore.repositories.GenreRepository;
 
 import java.util.Optional;
 
-@Slf4j
 @Component
 @AllArgsConstructor
 public class BookMapper implements Mapper<BookDto, Book> {

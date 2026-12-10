@@ -1,8 +1,6 @@
 .book-path{
     width: 100%;
-    
-    padding-left: var(--container-offset);
-    padding-right: var(--container-offset);
+
     padding-top: 26px;
     padding-bottom: 26px;
     box-sizing: border-box;
@@ -12,4 +10,9 @@
     line-height: 20px;
 
     color: var(--color-muted);
+}
+
+.book-path span:hover{
+    cursor: pointer;
+    text-decoration: underline;
 }

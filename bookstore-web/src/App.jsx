@@ -35,16 +35,16 @@ const App = () => {
             <Route path="/manage-book/:id" element={<ManageBook />}/>
             <Route path="/manage-order" element={<OrderPage />}/>
           </Route>
-          
+
           <Route path="/deliver-and-order" element={<DeliverAndOrder />}/>
           <Route path="/contact-us" element={<ContactUs />}/>
           <Route path="/about-us" element={<AboutUs />}/>
-          
+
           <Route element={<ProtectedRoute user={user} allowedRoles={[1, 2]}/>}>
             <Route path="/bought-books" element={<UserPage />}/>
           </Route>
         </Route>
-        
+
         <Route path="/auth/login" element={<Login />}/>
         <Route path="/auth/register" element={<Registration />}/>
       </Routes>

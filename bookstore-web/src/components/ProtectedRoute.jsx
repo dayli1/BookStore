@@ -5,7 +5,6 @@ function ProtectedRoute({ user, allowedRoles }) {
         return <Navigate to="/auth/login" replace />;
     }
 
-    // roleId 1 = пользователь, roleId 2 = администратор
     const roleId = Number(user.role?.id);
 
     if (allowedRoles && !allowedRoles.includes(roleId)) {

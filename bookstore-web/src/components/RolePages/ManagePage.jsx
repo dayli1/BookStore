@@ -11,12 +11,12 @@ function ManagePage({topTextBanner, middleTextBanner, bottomTextBanner, children
     const[inputField, setInputField] = useState('')
 
     let summary = null
-    let table = null
+    let table
 
     if(location === "admin"){
         summary = (<SummaryAdmin/>)
         table = (
-            <Table 
+            <Table
                 selectedGenre={selectedGenre}
                 selectedSort={selectedSort}
                 inputData={inputField}
@@ -26,7 +26,7 @@ function ManagePage({topTextBanner, middleTextBanner, bottomTextBanner, children
     else if(location === "order"){
         summary = (<SummaryOrder />)
         table = (
-            <Table 
+            <Table
                 selectedGenre={selectedGenre}
                 selectedSort={selectedSort}
                 inputData={inputField}
@@ -35,7 +35,7 @@ function ManagePage({topTextBanner, middleTextBanner, bottomTextBanner, children
     }
     else{
         table = (
-            <Table 
+            <Table
                 selectedGenre={selectedGenre}
                 selectedSort={selectedSort}
                 inputData={inputField}
@@ -45,7 +45,7 @@ function ManagePage({topTextBanner, middleTextBanner, bottomTextBanner, children
 
     return(
         <>
-            <Banner 
+            <Banner
                 topText={topTextBanner}
                 middleText={middleTextBanner}
                 bottomText={bottomTextBanner}
@@ -54,9 +54,9 @@ function ManagePage({topTextBanner, middleTextBanner, bottomTextBanner, children
             {summary ? <div>{summary}</div> : <></>}
 
             {location === "admin" ? (
-                <Filters 
-                    hasHeader={false} 
-                    inputTitle={"Поиск"} 
+                <Filters
+                    hasHeader={false}
+                    inputTitle={"Поиск"}
                     onGenreChange={setSelectedGenre}
                     onSortChange={setSelectedSort}
                     onInputChange={setInputField}/>

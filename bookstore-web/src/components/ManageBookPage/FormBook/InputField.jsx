@@ -7,7 +7,7 @@ function InputField({title, placeholder, type = "text", isRequired = false, valu
                 <p className="form__two-inputs-title">{title} {isRequired ? '*' : ''}</p>
                 <input
                     className={uncorrectState ? "input-failed" :"input"}
-                    type={type} 
+                    type={type}
                     value={value}
                     onChange={onChange}
                     placeholder={placeholder}

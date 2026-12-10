@@ -2,8 +2,6 @@
     width: 100%;
     height: 132px;
 
-    padding-left: var(--container-offset);
-    padding-right: var(--container-offset);
     box-sizing: border-box;
 
     display: flex;

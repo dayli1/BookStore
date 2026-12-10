@@ -1,5 +1,4 @@
 .banner{
-    width: 100%;
     min-height: 200px;
     box-sizing: border-box;
 
@@ -10,8 +9,6 @@
 
     padding-top: 46px;
     padding-bottom: 68px;
-    padding-left: var(--container-offset);
-    padding-right: var(--container-offset);
 
     justify-content: space-between;
     align-items: center;

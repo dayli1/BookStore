@@ -4,9 +4,6 @@
 
   display: flex;
 
-  padding-left: var(--container-offset);
-  padding-right: var(--container-offset);
-
   box-sizing: border-box;
 
   align-items: center;
@@ -84,6 +81,6 @@
   align-items: center;
 
   gap: 8px;
-  
+
   margin-right: 86px;
 }

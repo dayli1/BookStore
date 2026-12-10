@@ -2,7 +2,6 @@ package ru.medvedev.bookstore.controllers;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
@@ -13,7 +12,6 @@ import ru.medvedev.bookstore.entities.User;
 import org.springframework.security.core.Authentication;
 import ru.medvedev.bookstore.mappers.UserMapper;
 
-@Slf4j
 @RestController
 @RequestMapping("/api/auth")
 public class AuthenticationController {

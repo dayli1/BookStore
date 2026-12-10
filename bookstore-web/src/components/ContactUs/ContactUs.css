@@ -1,8 +1,6 @@
 .contact-us{
     width: 100%;
 
-    padding-left: var(--container-offset);
-    padding-right: var(--container-offset);
     padding-top: 64px;
     padding-bottom: 94px;
 
@@ -14,9 +12,6 @@
 
 .contact-us__info{
     max-width: 500px;
-    /* display: flex;
-    flex-direction: column;
-    justify-content: flex-start; */
 }
 
 .info__title{
@@ -65,7 +60,6 @@
     text-decoration: underline;
     cursor: pointer;
 }
-
 
 .info__map{
     width: 588px;

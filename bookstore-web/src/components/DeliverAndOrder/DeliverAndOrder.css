@@ -1,6 +1,4 @@
 .deliver-page{
-    width: 100%;
-
     display: flex;
     flex-direction: column;
 
@@ -8,9 +6,6 @@
     padding-bottom: 92px;
 
     box-sizing: border-box;
-
-    padding-left: var(--container-offset);
-    padding-right: var(--container-offset);
 
     background-color: var(--color-bg);
 

@@ -13,19 +13,19 @@ function HeaderButtons(){
     }
 
     const handleLogout = () => {
-       logout();
+        logout();
     }
 
     const showWelcomeForm = (userName, isLogin) => {
         return (
             <div className='header__welcome'>
                 <p className='header__welcome-title'>Добро пожаловать, {userName}!</p>
-                {isLogin ? 
-                    <Button 
+                {isLogin ?
+                    <Button
                         onClick={()=>handleLogout()}
-                        children={"Выйти"}/> 
-                        : 
-                    <Button 
+                        children={"Выйти"}/>
+                        :
+                    <Button
                         onClick={() => navigate('/auth/login')}
                         children={"Войти"}/>}
             </div>
@@ -34,8 +34,8 @@ function HeaderButtons(){
 
     return(
         <>
-            {user == null || !user.email ? 
-                showWelcomeForm("Гость", false) : 
+            {user == null || !user.email ?
+                showWelcomeForm("Гость", false) :
                 showWelcomeForm(user.email, true)}
         </>
     )

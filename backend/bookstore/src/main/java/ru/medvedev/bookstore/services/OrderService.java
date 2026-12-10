@@ -2,7 +2,6 @@ package ru.medvedev.bookstore.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import ru.medvedev.bookstore.controllers.AuthenticationController;
 import ru.medvedev.bookstore.dtos.OrderDto;
 import ru.medvedev.bookstore.entities.Book;
 import ru.medvedev.bookstore.entities.Order;
@@ -23,8 +22,6 @@ public class OrderService {
     private UserRepository userRepository;
     @Autowired
     private BookRepository bookRepository;
-    @Autowired
-    private AuthenticationController authenticationController;
     @Autowired
     private OrderMapper mapper;
 

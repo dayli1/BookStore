@@ -2,7 +2,7 @@ import ManagePage from "../ManagePage"
 
 function OrderPage(){
     return(
-        <ManagePage 
+        <ManagePage
             location={"order"}
             topTextBanner={"панель администратора"}
             middleTextBanner={"Управление заказами"}

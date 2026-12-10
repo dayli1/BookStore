@@ -1,8 +1,4 @@
 .about-us{
-    width: 100%;
-
-    padding-right: var(--container-offset);
-    padding-left: var(--container-offset);
     padding-top: 64px;
     padding-bottom: 80px;
     box-sizing: border-box;
@@ -29,8 +25,6 @@
     color: var(--color-muted);
 }
 
-
-
 .about-us__image{
     width: 100%;
     max-width: 1200px;
@@ -46,4 +40,3 @@
     justify-content: center;
     width: 100%;
 }
-

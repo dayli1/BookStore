@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { useParams } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
 import api from "../../api";
 import AboutAuthor from "./AboutAuthor";
 import BookContent from "./BookContent";
@@ -9,6 +9,7 @@ import Error404 from "../Error/Error404";
 
 function Book(){
   const {id} = useParams();
+  const navigate = useNavigate()
   const [book, setBook] = useState(null);
   const [hasError, setHasError] = useState(false);
 
@@ -24,7 +25,7 @@ function Book(){
   }, [id]);
 
   if (!book) {
-    return <div style={{ padding: '120px', textAlign: 'center' }}>Загрузка...</div>;
+    return <div style={{ padding: '120px 0', textAlign: 'center' }}>Загрузка...</div>;
   }
 
   if(hasError){
@@ -33,9 +34,11 @@ function Book(){
 
   return(
     <>
-        <p className="book-path">Каталог / {book.genre?.name} / {book.title}</p>
+        <div className="book-path">
+          <span onClick={() => navigate('/catalog')}>Каталог</span> / {book.genre?.name} / {book.title}
+        </div>
         <BookContent book={book}/>
-        <AboutAuthor author={book.author}/>
+        {book.author ? <AboutAuthor author={book.author}/> : <></>}
     </>
   )
 }

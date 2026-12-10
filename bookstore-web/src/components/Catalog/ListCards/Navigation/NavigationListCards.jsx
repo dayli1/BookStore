@@ -41,13 +41,13 @@ function NavigationListCards({books, page, onPageChange, booksToShow, startIndex
                 </p>
                 <div className="nav-list-cards__content-btns">
                     <NavButton text={"Назад"} onClick={prevPage} />
-                    
+
                     {pagesArray.map((item, index) => {
                         if(item === '...'){
                             return <span key={`dots-${index}`} className="paggination-dots">...</span>
                         }
                         return(
-                            <NavButton 
+                            <NavButton
                                 key={item}
                                 text={item}
                                 onClick={() => onPageChange(item)}

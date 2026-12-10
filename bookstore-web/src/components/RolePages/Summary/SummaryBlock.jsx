@@ -1,4 +1,3 @@
-
 function SummaryBlock({count, content}){
     return(
         <div className="summary__content-block">

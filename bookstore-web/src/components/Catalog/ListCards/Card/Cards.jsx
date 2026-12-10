@@ -1,6 +1,6 @@
 import CardItem from "./CardItem";
 
-import "./ListCards.css";
+import "../ListCards.css";
 
 function Cards({books}){
     return (

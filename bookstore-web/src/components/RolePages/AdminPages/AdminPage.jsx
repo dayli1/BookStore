@@ -11,7 +11,7 @@ function AdminPage(){
             topTextBanner={"панель администратора"}
             middleTextBanner={"Управление каталогом"}
             bottomTextBanner={"Добавляйте книги, обновляйте цены и следите за наличием."}
-            childrenBanner={<Button 
+            childrenBanner={<Button
                         onClick={() => navigate("/manage-book")}
                         children={"Добавить книгу"}/>}/>
     )

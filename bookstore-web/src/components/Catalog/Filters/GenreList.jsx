@@ -25,7 +25,7 @@ function GenreList({handleSelected = () => {}, initSelected = "-1"}){
             handleSelected(genreObj);
         }
     }
-    
+
     return(
         <Select
             value={initSelected}

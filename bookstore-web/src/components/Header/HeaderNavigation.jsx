@@ -3,46 +3,47 @@ import { NavLink } from 'react-router-dom';
 import { useAuth } from '../Contexts/AuthProvider';
 
 function HeaderNavigation() {
-    const {user, isLoading} = useAuth()
+    const { user } = useAuth()
 
     return (
         <ul className='header__ul'>
             <li>
-                <NavLink 
-                    to="/catalog" 
+                <NavLink
+                    to="/catalog"
                     className={({ isActive }) => isActive ? 'active' : ''}>
                     Каталог
                 </NavLink>
             </li>
 
-            {(user != null) ? <li>
-                    <NavLink 
+            {user != null ? (
+                <li>
+                    <NavLink
                         to="/bought-books"
                         className={({ isActive }) => isActive ? 'active' : ''}>
                         Купленные книги
                     </NavLink>
-                </li> : <></>
-            }
+                </li>
+            ) : null}
 
-            {(user != null && user.role?.id === 2) ? 
+            {user != null && user.role?.id === 2 ? (
                 <li>
-                    <NavLink 
+                    <NavLink
                         to="/admin"
                         className={({ isActive }) => isActive ? 'active' : ''}>
                         Администрирование
                     </NavLink>
-                </li> : <></>
-            }
+                </li>
+            ) : null}
 
-            {(user != null && user.role?.id === 2) ? 
+            {user != null && user.role?.id === 2 ? (
                 <li>
-                    <NavLink 
+                    <NavLink
                         to="/manage-order"
                         className={({ isActive }) => isActive ? 'active' : ''}>
                         Управление заказами
                     </NavLink>
-                </li> : <></>
-            }
+                </li>
+            ) : null}
         </ul>
     )
 }

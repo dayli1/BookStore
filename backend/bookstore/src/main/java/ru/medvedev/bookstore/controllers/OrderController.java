@@ -1,17 +1,14 @@
 package ru.medvedev.bookstore.controllers;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ru.medvedev.bookstore.dtos.BookDto;
 import ru.medvedev.bookstore.services.OrderService;
 import ru.medvedev.bookstore.dtos.OrderDto;
 import ru.medvedev.bookstore.entities.Order;
 
 import java.util.List;
 
-@Slf4j
 @RestController
 @RequestMapping("/api/order")
 public class OrderController {

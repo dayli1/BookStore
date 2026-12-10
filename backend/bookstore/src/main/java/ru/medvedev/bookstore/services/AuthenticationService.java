@@ -2,7 +2,6 @@ package ru.medvedev.bookstore.services;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -18,7 +17,6 @@ import ru.medvedev.bookstore.entities.User;
 import ru.medvedev.bookstore.mappers.UserMapper;
 import ru.medvedev.bookstore.repositories.UserRepository;
 
-@Slf4j
 @Service
 public class AuthenticationService {
     @Autowired

@@ -7,7 +7,7 @@ import { Link, useNavigate, useParams } from "react-router-dom"
 import api from "../../../api"
 
 function ManageBlock(){
-    const {id} = useParams() 
+    const {id} = useParams()
     const navigate = useNavigate()
     const refInput = useRef(null)
     const[uncorrectField, setUncorrectField] = useState(null)
@@ -35,7 +35,6 @@ function ManageBlock(){
         year: ''
     });
 
-    
     useEffect(() =>{
         if(!id) return;
 
@@ -53,12 +52,6 @@ function ManageBlock(){
             })
             .catch(err => console.error(err))
     }, [])
-
-    // useEffect(() => {
-    //     if (book && Object.keys(book).length > 0) {
-    //         console.log("Стейт book обновился:", book);
-    //     }
-    // }, [book]); // Срабатывает каждый раз, когда меняется book
 
     const handleChange = (field, value) => {
         if(uncorrectField === field){
@@ -107,7 +100,7 @@ function ManageBlock(){
             return false;
         }
         if(book.year < 1400 || book.year > 2027){
-             setUncorrectField("year")
+            setUncorrectField("year")
             return false;
         }
         if(book.isbn.trim().length >= 20 || book.isbn.trim() === '' || book.isbn === null || book.isbn === undefined){
@@ -124,20 +117,19 @@ function ManageBlock(){
 
     const handleBookDelete = () => {
         api.delete(`/books/delete/${id}`)
-            .then(resp => navigate('/admin'))
+            .then(() => navigate('/admin'))
             .catch(err => console.error(err))
     }
 
     const handlePublishBook = () => {
 
         if(!isValidInput()){
-            console.warn("Валидация не прошла! Виновато поле = " + uncorrectField)
             return;
         }
 
         const formData = new FormData();
         const parts = authorInput.trim().split(' ');
-    
+
         const finalAuthor = {
             name: parts[0] || '',
             surname: parts.slice(1).join(' ') || '',
@@ -150,7 +142,7 @@ function ManageBlock(){
         };
 
         formData.append(
-            'book', 
+            'book',
             new Blob([JSON.stringify(bookToSend)], { type: 'application/json' })
         );
 
@@ -160,34 +152,27 @@ function ManageBlock(){
 
         if(id){
             api.patch("/books/update", formData)
-                .then(resp => {
-                    console.log(resp.data);
-                    navigate('/admin')
-                })
-                .catch(err => console.log(err))
+                .then(() => navigate('/admin'))
+                .catch(err => console.error(err))
 
-            
             return;
         }
 
         api.post("/books/create", formData)
-            .then(resp => {
-                console.log(resp.data);
-                navigate('/admin')
-            })
-            .catch(err => console.log(err))
+            .then(() => navigate('/admin'))
+            .catch(err => console.error(err))
     }
 
     return(
         <div className="wrapper">
             <div className="form">
                 <div className="form__two-inputs">
-                    <InputField 
-                        title={"Название"} 
+                    <InputField
+                        title={"Название"}
                         value={book.title}
                         uncorrectState={uncorrectField === "title"}
                         onChange={(e) => handleChange('title', e.target.value)}
-                        placeholder={"Например, Исскуство замечать"} 
+                        placeholder={"Например, Исскуство замечать"}
                         isRequired={true}/>
                     <InputField
                         title={"Автор"}
@@ -202,7 +187,7 @@ function ManageBlock(){
                         <GenreList
                             key={book.id}
                             initSelected={genreId}
-                            widthNum={384} 
+                            widthNum={384}
                             handleSelected={handleSelectedGenre}
                         />
                     </div>
@@ -217,31 +202,31 @@ function ManageBlock(){
                 </div>
 
                 <div className="form__two-inputs">
-                    <InputField 
-                        title={"ISBN"} 
+                    <InputField
+                        title={"ISBN"}
                         value={book.isbn}
                         uncorrectState={uncorrectField === "isbn"}
                         onChange={(e) => handleChange('isbn', e.target.value)}
-                        placeholder={"978-..."} 
+                        placeholder={"978-..."}
                         isRequired={true}
                         isDisabled={id ? true : false}/>
-                    <InputField 
-                        title={"Год издания"} 
+                    <InputField
+                        title={"Год издания"}
                         type={"number"}
                         uncorrectState={uncorrectField === "year"}
                         value={book.year}
                         onChange={(e) => handleChange('year', e.target.value)}
-                        placeholder={"Например, 2024"} 
+                        placeholder={"Например, 2024"}
                         isRequired={true}/>
                 </div>
-                
+
                 <div className="form__desc">
                     <p className="form__two-inputs-title">Описание *</p>
-                    <textarea 
+                    <textarea
                         value={book.desc}
-                        onChange={(e) => handleChange('desc', e.target.value)} 
-                        className={uncorrectField === "desc" ? "input-desc-failed" : "input-desc"} 
-                        type="text" 
+                        onChange={(e) => handleChange('desc', e.target.value)}
+                        className={uncorrectField === "desc" ? "input-desc-failed" : "input-desc"}
+                        type="text"
                         placeholder="О чем книга и кому она будет интересна?"/>
                     <p className="form__desc-hint">До 2000 символов</p>
                     {uncorrectField === "desc" ? <p className="input-failed-hint">Поле заполнено неверно!</p> : <></>}
@@ -249,11 +234,11 @@ function ManageBlock(){
 
                 <div className="form__desc">
                     <p className="form__two-inputs-title">Биография автора</p>
-                    <textarea 
+                    <textarea
                         value={authorBiograhy}
-                        onChange={(e) => setAuthorBiograhy(e.target.value)} 
-                        className={uncorrectField === "desc" ? "input-desc-failed" : "input-desc"} 
-                        type="text" 
+                        onChange={(e) => setAuthorBiograhy(e.target.value)}
+                        className={uncorrectField === "desc" ? "input-desc-failed" : "input-desc"}
+                        type="text"
                         placeholder="Расскажите про жизнь автора"/>
                     <p className="form__desc-hint">До 2000 символов</p>
                 </div>
@@ -276,8 +261,8 @@ function ManageBlock(){
                             onChange={handleFileChange}
                             type="file"
                             accept="image/*"/>
-                        <button 
-                            onClick={handleRefInput} 
+                        <button
+                            onClick={handleRefInput}
                             className="form__choose-file-btn"
                             type="button">
                                 Выбрать файл
@@ -287,20 +272,20 @@ function ManageBlock(){
                 </div>
 
                 <p className="form__required-field-hint">* Обязательные поля. Статус добавленной книги будет установлен как "В наличии".</p>
-            
+
                 <div className="form__submit-btns">
-                    <button 
-                        onClick={handlePublishBook} 
+                    <button
+                        onClick={handlePublishBook}
                         className="form__submit-btns-submit">
                         Опубликовать книгу</button>
                     <Link to={"/admin"}>
                         <button className="form__submit-btns-cancel">Отмена</button>
                     </Link>
                     {id ?
-                        <button 
+                        <button
                             className="form__submit-btns-submit"
                             onClick={handleBookDelete}
-                            >Удалить книгу</button> 
+                            >Удалить книгу</button>
                             : <></>}
                 </div>
             </div>

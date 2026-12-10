@@ -26,7 +26,7 @@ function StatisticsBanner(){
     }, [])
 
     return(
-        <Banner 
+        <Banner
                 topText={"Наш книжный магазин в цифрах"}
                 middleText={"Магазин, которому доверяют."}
                 bottomText={"Мы тщательно отбираем каждую книгу,\nчтобы именно вы находили то, что ищете."}
@@ -36,7 +36,7 @@ function StatisticsBanner(){
                                 authorsCount={authorsCount}
                                 genresCount={genresCount}
                                 usersCount={usersCount}/>}/>
-            
+
     )
 }
 

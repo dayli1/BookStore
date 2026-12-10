@@ -45,37 +45,42 @@ function BookContent({book}){
 
     return(
         <div className="book">
-            {isLoadingCover ? <CoverTemp title={book.title}/> : 
-                <img 
-                    className="book__cover" 
-                    alt="Обложка книги" 
+            {isLoadingCover ? <CoverTemp title={book.title}/> :
+                <img
+                    className="book__cover"
+                    alt="Обложка книги"
                     loading="lazy"
-                    src={`/api/books/${book.id}/cover`} 
+                    src={`/api/books/${book.id}/cover`}
                     onError={()=>setIsLoadingCover(true)}
                 />}
-            
+
             <div className="book__content">
-                <div className="book__content-available">В наличии</div>
+                <div className={
+                    book.available.name == "В наличии" ? "book__content-available"
+                    : book.available.name == "Скоро" ? "book__content-soon"
+                    : "book__content-not-available"}>{book.available.name}</div>
                 <p className="book__content-title">{book.title}</p>
                 <p className="book__content-author">{book.author.surname} {book.author.name}</p>
                 <p className="book__content-genre">Жанр ● {book.genre.name}</p>
+                <p className="book__content-year">Год выпуска ● {book.year}</p>
                 <p className="book__content-desc">{book.desc}</p>
                 <p className="book__content-price">{book.price} ₽</p>
-    
+
                 <div className="book__content-btn-buy-wrapper">
                     <Button
                         onClick={() => setIsPurchasePhase(true)}
-                        children={"Запросить покупку"}/>
+                        children={"Запросить покупку"}
+                        disabled={book.available.name != "В наличии"}/>
                 </div>
-                
-                {isPurchasePhase && (<PurchaseWindow 
+
+                {isPurchasePhase && (<PurchaseWindow
                     title={book.title}
                     price={book.price}
                     onPurchase={handlePurchase}
                     notLogin={notLogin}
                     setIsPurchasePhase={setIsPurchasePhase}/>)}
-                
-                {isSuccessPurchasePhase && (<SuccessPurchase 
+
+                {isSuccessPurchasePhase && (<SuccessPurchase
                     handleClick={() => navigate('/catalog')}/>)}
 
                 <p className="book__content-note">Без списания средств. <br />Магазин свяжется с вами для отправки книги.</p>
@@ -106,7 +111,7 @@ function SuccessPurchase({handleClick}){
                 <p className='success-purchase__title'>Заказ оформлен</p>
                 <p className='success-purchase__hint'>Ожидайте изменения в статусе заказа во вкладке "Мои книги". Администратор одобрит заявку.</p>
                 <hr></hr>
-                <Button 
+                <Button
                     onClick={handleClick}
                     children={"Вернуться в каталог"}/>
             </div>
@@ -123,8 +128,8 @@ function PurchaseWindow({title, price, setIsPurchasePhase, onPurchase, notLogin}
                 <p className="purchase-window__request-title">Запросить покупку?</p>
                 <p className="purchase-window__content">«{title}» ● {price}₽</p>
                 <p className="purchase-window__content">Магазин свяжется с вами для оплаты.<br/>Сейчас деньги не списываются.</p>
-                
-                {notLogin ? 
+
+                {notLogin ?
                     <p className='purchase-window__label-not-login'>Покупка доступна только авторизованным пользователям.</p> : <></> }
 
                 <hr></hr>
@@ -139,7 +144,7 @@ function PurchaseWindow({title, price, setIsPurchasePhase, onPurchase, notLogin}
                 </div>
             </div>
         </>
-        
+
     )
 }
 

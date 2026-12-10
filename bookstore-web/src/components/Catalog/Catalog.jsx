@@ -17,13 +17,13 @@ function Catalog(){
                 middleText={"Следующая глава\nначинается здесь"}
                 bottomText={"Книги, к которым хочется возвращаться.\nВыбирайте истории, идеи и новые точки зрения."}
                 children={<RightBlock/>}/>
-            <Filters 
-                hasHeader={true} 
-                inputTitle={"Найти книгу"} 
+            <Filters
+                hasHeader={true}
+                inputTitle={"Найти книгу"}
                 onGenreChange={setSelectedGenre}
                 onSortChange={setSelectedSort}
                 onInputChange={setInputField}/>
-            <ListCards 
+            <ListCards
                 selectedGenre={selectedGenre}
                 selectedSort={selectedSort}
                 input={inputField}/>

@@ -6,12 +6,12 @@ function UserPage(){
     const navigate = useNavigate()
 
     return(
-        <ManagePage 
+        <ManagePage
             location={"user"}
             topTextBanner={"Личный кабинет"}
             middleTextBanner={"История заказов"}
             bottomTextBanner={"После покупки книг из каталога, они попадают сюда, где вы можете отслеживать статус заказа."}
-            childrenBanner={<Button 
+            childrenBanner={<Button
                         onClick={() => navigate("/catalog")}
                         children={"В каталог"}/>}/>
     )

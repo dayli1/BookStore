@@ -8,7 +8,7 @@ function TableStrokeOrder({order, onRefreshList}){
     const status = order?.status
     const [flag, setFlag] = useState(false)
 
-    if(!book || !order || !status || !user) return null; 
+    if(!book || !order || !status || !user) return null;
 
     const handleConfirm = (orderToConfirm) => {
         api.patch(`/order/confirm/${orderToConfirm.id}`)
@@ -20,7 +20,7 @@ function TableStrokeOrder({order, onRefreshList}){
     }
 
     const handleCancel = (orderToCancel) => {
-         api.patch(`/order/cancel/${orderToCancel.id}`)
+        api.patch(`/order/cancel/${orderToCancel.id}`)
             .then(() => {
                 onRefreshList(!flag)
                 setFlag(!flag)
@@ -41,9 +41,9 @@ function TableStrokeOrder({order, onRefreshList}){
             </td>
             <td className="table__body-author">{user.email}</td>
             <td className="table__body-price">{book.price} ₽</td>
-          
+
             <td className={statusClass}>{status.name}</td>
-            
+
             {status.id === 1 ? (
                 <td>
                     <div className="table__body-action">
@@ -53,7 +53,7 @@ function TableStrokeOrder({order, onRefreshList}){
                 </td>
             ) : (
                 <td></td>
-            )}  
+            )}
         </tr>
     )
 }

@@ -1,7 +1,6 @@
 package ru.medvedev.bookstore.mappers;
 
 import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import ru.medvedev.bookstore.dtos.BookDto;
 import ru.medvedev.bookstore.dtos.OrderDto;
@@ -15,7 +14,6 @@ import ru.medvedev.bookstore.repositories.UserRepository;
 
 import java.util.Optional;
 
-@Slf4j
 @Component
 @AllArgsConstructor
 public class OrderMapper implements Mapper<OrderDto, Order>{
@@ -42,6 +40,10 @@ public class OrderMapper implements Mapper<OrderDto, Order>{
     }
 
     private UserDto getUserById(Long userId) {
+        if(userId == null){
+            return null;
+        }
+
         Optional<User> userOptional = userRepository.findById(userId);
 
         if(userOptional.isEmpty())
@@ -52,6 +54,10 @@ public class OrderMapper implements Mapper<OrderDto, Order>{
     }
 
     private BookDto getBookById(Long bookId) {
+        if(bookId == null){
+            return null;
+        }
+
         Optional<Book> bookOptional = bookRepository.findById(bookId);
 
         if(bookOptional.isEmpty())

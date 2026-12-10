@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import api from "../../../api"
-import NavigationListCards from "../../Catalog/ListCards/NavigationListCards"
+import NavigationListCards from "../../Catalog/ListCards/Navigation/NavigationListCards"
 import ErrorLoading from "../../Error/ErrorLoading"
 import TableStrokeOrder from "../Table/TableStrokeOrder"
 import TableStrokeAdmin from "../Table/TableStrokeAdmin"
@@ -14,8 +14,8 @@ function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", locat
     const[isLoading, setIsLoading] = useState(true)
     const[hasError, setHasError] = useState(false)
     const[refreshOrderList, setRefreshOrderList] = useState(false)
-    
-    let tableHeader = null;
+
+    let tableHeader;
 
     useEffect(()=>{
         if(location !== "order") return;
@@ -37,41 +37,26 @@ function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", locat
         if(location === "admin"){
             return;
         }
-        else if(location === "order" && !items){
-            api.get('/order/all')
-                .then(response => {
-                    setItems(response.data)
-                    setIsLoading(false)
-                    setHasError(false)
-                })
-                .catch(error => {
-                    setIsLoading(true)
-                    setHasError(true)
-                    console.error(error)
-                })
-        }
-        else{
-            api.get('/auth/me')
-                .then(response => {
-                    const user = response.data
 
-                    api.get(`/order/all/${user.id}`)
-                        .then(response => {
-                            setItems(response.data)
-                            setIsLoading(false)
-                            setHasError(false)
-                        })
-                        .catch(error => {
-                            setIsLoading(true)
-                            setHasError(true)
-                            console.error(error)
-                        })
-                })
-                .catch(error => console.error(error))
-        }
+        api.get('/auth/me')
+            .then(response => {
+                const user = response.data
+
+                api.get(`/order/all/${user.id}`)
+                    .then(response => {
+                        setItems(response.data)
+                        setIsLoading(false)
+                        setHasError(false)
+                    })
+                    .catch(error => {
+                        setIsLoading(true)
+                        setHasError(true)
+                        console.error(error)
+                    })
+            })
+            .catch(error => console.error(error))
     }, [])
 
-    // Фильтр жанра/сортировки/поиска
     useEffect(() => {
         if (location !== "admin") return;
 
@@ -132,7 +117,7 @@ function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", locat
     const startIndex = (currentPage - 1) * itemsPerPage
     const itemsToShow = items.slice(startIndex, startIndex + itemsPerPage)
 
-    let rowsToRender = null;
+    let rowsToRender;
 
     if (location === "admin") {
         rowsToRender = itemsToShow.map(item => <TableStrokeAdmin item={item} key={item.id} />);
@@ -180,10 +165,10 @@ function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", locat
                     </tbody>
                 </table>
             </div>
-            <NavigationListCards 
-                books={items} 
-                page={currentPage} 
-                onPageChange={setCurrentPage} 
+            <NavigationListCards
+                books={items}
+                page={currentPage}
+                onPageChange={setCurrentPage}
                 booksToShow={itemsToShow}
                 startIndex={startIndex}
                 itemLabel={location === "order" ? "заказов" : "книг"}/>
