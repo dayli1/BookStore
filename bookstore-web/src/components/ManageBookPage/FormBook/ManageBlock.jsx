@@ -42,7 +42,7 @@ function ManageBlock(){
             .then(resp => {
                 setBook(resp.data)
 
-                if(resp.data.author.name != null){
+                if(resp.data.author?.name != null){
                     setAuthorInput(resp.data.author.name + " " + resp.data.author.surname)
                     setAuthorBiograhy(resp.data.author.biography)
                 }

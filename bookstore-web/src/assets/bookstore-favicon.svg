@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Bookstore</title>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="#17324D"/>
+  <path d="M11.5 18.5c6.7-2.1 13.4-.7 20.5 3.4v27.2c-7.1-4.1-13.8-5.5-20.5-3.4V18.5Z" fill="#FFF8E9"/>
+  <path d="M52.5 18.5c-6.7-2.1-13.4-.7-20.5 3.4v27.2c7.1-4.1 13.8-5.5 20.5-3.4V18.5Z" fill="#F2E7D2"/>
+  <path d="M32 22v27.1" fill="none" stroke="#D9A441" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M16.5 25.2c4.2-.8 8.3.1 11.6 1.8M16.5 31.3c4.2-.8 8.3.1 11.6 1.8M47.5 25.2c-4.2-.8-8.3.1-11.6 1.8M47.5 31.3c-4.2-.8-8.3.1-11.6 1.8" fill="none" stroke="#A8B6C2" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

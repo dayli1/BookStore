@@ -7,8 +7,14 @@ function CardItem({book}){
     const navigate = useNavigate()
     const[isLoadingCover, setIsLoadingCover] = useState(false)
 
+    const author = book?.author
+    const displayAuthor = author?.id 
+        ? `${author.name || ''} ${author.surname || ''}`
+        : (author?.name || 'Автор неизвестен');
+
     return(
-        <div className="catalog-card">
+        <div className="catalog-card"
+             onClick={() => navigate(`/books/${book.id}`)}>
             {isLoadingCover ? <CoverTemp title={book.title}/> :
                 <img className="book-cover"
                     src={`/api/books/${book.id}/cover`}
@@ -18,14 +24,11 @@ function CardItem({book}){
                 />}
             <p className="book-title">{book.title}</p>
             <div className="book-content">
-                <p className="book-author">
-                    {book.author ? book.author?.surname + " " + book.author?.name
-                    : "Автор неизвестен"}
-                </p>
+                <p className='book-author'>{displayAuthor}</p>
                 <div className='book-genre-year'>
                     <div className='book-genre'>
                         <p className='book-genre-title'>Жанр</p>
-                        <p className='book-genre-name'>{book.genre.name}</p>
+                        <p className='book-genre-name'>{book.genre?.name || "—"}</p>
                     </div>
                     <div className='book-year'>
                         <p className='book-year-title'>Год</p>

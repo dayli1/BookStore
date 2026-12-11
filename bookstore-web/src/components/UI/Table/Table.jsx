@@ -34,9 +34,7 @@ function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", locat
     }, [refreshOrderList])
 
     useEffect(()=>{
-        if(location === "admin"){
-            return;
-        }
+        if(location !== "user") return;
 
         api.get('/auth/me')
             .then(response => {
@@ -49,12 +47,16 @@ function Table({selectedGenre = "-1", selectedSort = "-1", inputData = "", locat
                         setHasError(false)
                     })
                     .catch(error => {
-                        setIsLoading(true)
+                        setIsLoading(false)
                         setHasError(true)
                         console.error(error)
                     })
             })
-            .catch(error => console.error(error))
+            .catch(error => {
+                console.error(error)
+                setIsLoading(false)
+                setHasError(true)
+            })
     }, [])
 
     useEffect(() => {

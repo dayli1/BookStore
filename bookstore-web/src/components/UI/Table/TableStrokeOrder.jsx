@@ -1,12 +1,14 @@
 import "./Table.css"
 import api from "../../../api"
 import { useState } from "react"
+import DetailWindow from "./DetailWindow"
 
 function TableStrokeOrder({order, onRefreshList}){
     const book = order?.book
     const user = order?.user
     const status = order?.status
     const [flag, setFlag] = useState(false)
+    const [open, setOpen] = useState(false)
 
     if(!book || !order || !status || !user) return null;
 
@@ -35,9 +37,12 @@ function TableStrokeOrder({order, onRefreshList}){
 
     return(
         <tr className="table__body-tr">
-            <td className="table__body-title">
+            <td className="table__body-title"
+                onMouseEnter={() => setOpen(true)}
+                onMouseLeave={() => setOpen(false)}>
                 <p>{book.title}</p>
                 <p className="table__body-isbn">{book.isbn}</p>
+                {open && <DetailWindow item={book} />}
             </td>
             <td className="table__body-author">{user.email}</td>
             <td className="table__body-price">{book.price} ₽</td>

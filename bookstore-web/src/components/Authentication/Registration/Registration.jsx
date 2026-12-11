@@ -26,7 +26,7 @@ function Registration(){
 
         registration(email, password)
             .catch(error => {
-                if(error.response.status == 409){
+                if(error.response?.status == 409){
                     setError409(true)
                     console.error("Такой пользователь уже существует!")
                 }

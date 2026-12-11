@@ -19,8 +19,6 @@ public class BookService {
     @Autowired
     private BookRepository repository;
     @Autowired
-    private OrderService orderService;
-    @Autowired
     private AuthorRepository authorRepository;
     @Autowired
     private BookMapper bookMapper;

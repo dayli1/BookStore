@@ -56,12 +56,12 @@ function BookContent({book}){
 
             <div className="book__content">
                 <div className={
-                    book.available.name == "В наличии" ? "book__content-available"
-                    : book.available.name == "Скоро" ? "book__content-soon"
-                    : "book__content-not-available"}>{book.available.name}</div>
+                    book.available?.name == "В наличии" ? "book__content-available"
+                    : book.available?.name == "Скоро" ? "book__content-soon"
+                    : "book__content-not-available"}>{book.available?.name || "—"}</div>
                 <p className="book__content-title">{book.title}</p>
-                <p className="book__content-author">{book.author.surname} {book.author.name}</p>
-                <p className="book__content-genre">Жанр ● {book.genre.name}</p>
+                <p className="book__content-author">{[book.author?.surname, book.author?.name].filter(Boolean).join(" ") || "Автор не указан"}</p>
+                <p className="book__content-genre">Жанр ● {book.genre?.name || "—"}</p>
                 <p className="book__content-year">Год выпуска ● {book.year}</p>
                 <p className="book__content-desc">{book.desc}</p>
                 <p className="book__content-price">{book.price} ₽</p>
@@ -70,7 +70,7 @@ function BookContent({book}){
                     <Button
                         onClick={() => setIsPurchasePhase(true)}
                         children={"Запросить покупку"}
-                        disabled={book.available.name != "В наличии"}/>
+                        disabled={book.available?.name != "В наличии"}/>
                 </div>
 
                 {isPurchasePhase && (<PurchaseWindow

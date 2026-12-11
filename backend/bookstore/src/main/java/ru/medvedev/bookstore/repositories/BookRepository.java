@@ -19,16 +19,16 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 
     List<Book> findAllByGenreId(Long id);
 
-    @Query("SELECT b FROM Book b JOIN Genre g ON b.genreId = :genreId ORDER BY b.title")
+    @Query("SELECT b FROM Book b WHERE b.genreId = :genreId ORDER BY b.title")
     List<Book> findAllByGenreIdAndOrderByTitle(Long genreId);
-    @Query("SELECT b FROM Book b JOIN Genre g ON b.genreId = :genreId ORDER BY b.price")
+    @Query("SELECT b FROM Book b WHERE b.genreId = :genreId ORDER BY b.price")
     List<Book> findAllByGenreIdAndOrderByPrice(Long genreId);
-    @Query("SELECT b FROM Book b JOIN Genre g ON b.genreId = :genreId ORDER BY b.year")
+    @Query("SELECT b FROM Book b WHERE b.genreId = :genreId ORDER BY b.year")
     List<Book> findAllByGenreIdAndOrderByYear(Long genreId);
 
     @Query("""
     SELECT b FROM Book b
-    JOIN Author a ON b.authorId = a.id
+    LEFT JOIN Author a ON b.authorId = a.id
     WHERE b.title ILIKE CONCAT('%', :data, '%')
        OR a.name ILIKE CONCAT('%', :data, '%')
     ORDER BY
